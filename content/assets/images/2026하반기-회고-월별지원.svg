@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <title>월별 지원 건수와 서류 통과율</title>
+  <rect x="0" y="0" width="680" height="390" fill="#fcfcfb"/>
+
+  <!-- Title -->
+  <text x="24" y="32" font-size="17" font-weight="700" fill="#0b0b0b">월별 지원 건수와 서류 통과율</text>
+  <text x="24" y="52" font-size="12" fill="#52514e">2026년 하반기 · 서류마감(제출)월 기준 (2026년 11월 21일 시점, 총 24건)</text>
+
+  <!-- Legend -->
+  <g transform="translate(360,20)">
+    <rect x="0" y="4" width="12" height="12" rx="3" fill="#2a78d6"/>
+    <text x="18" y="14" font-size="12" fill="#52514e">서류 통과(진행)</text>
+    <rect x="115" y="4" width="12" height="12" rx="3" fill="#e34948"/>
+    <text x="133" y="14" font-size="12" fill="#52514e">서류 탈락</text>
+    <rect x="195" y="4" width="12" height="12" rx="3" fill="#b8b6ad"/>
+    <text x="213" y="14" font-size="12" fill="#52514e">대기/무응답</text>
+  </g>
+
+  <!-- Gridlines + y labels (16px per count, y=300 is 0) -->
+  <g>
+    <line x1="70" y1="300" x2="630" y2="300" stroke="#c3c2b7" stroke-width="1"/>
+    <line x1="70" y1="268" x2="630" y2="268" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="236" x2="630" y2="236" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="204" x2="630" y2="204" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="172" x2="630" y2="172" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="140" x2="630" y2="140" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="108" x2="630" y2="108" stroke="#e1e0d9" stroke-width="1"/>
+    <line x1="70" y1="76" x2="630" y2="76" stroke="#e1e0d9" stroke-width="1"/>
+    <text x="58" y="304" font-size="11" fill="#898781" text-anchor="end">0</text>
+    <text x="58" y="272" font-size="11" fill="#898781" text-anchor="end">2</text>
+    <text x="58" y="240" font-size="11" fill="#898781" text-anchor="end">4</text>
+    <text x="58" y="208" font-size="11" fill="#898781" text-anchor="end">6</text>
+    <text x="58" y="176" font-size="11" fill="#898781" text-anchor="end">8</text>
+    <text x="58" y="144" font-size="11" fill="#898781" text-anchor="end">10</text>
+    <text x="58" y="112" font-size="11" fill="#898781" text-anchor="end">12</text>
+    <text x="58" y="80" font-size="11" fill="#898781" text-anchor="end">14건</text>
+  </g>
+
+  <!-- Bar 0: 2026-07, total 1, pass 1, fail 0 -->
+  <g>
+    <rect x="108" y="284" width="64" height="16" rx="3" fill="#2a78d6"/>
+    <text x="140" y="274" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">100%</text>
+    <text x="140" y="320" font-size="12" fill="#0b0b0b" text-anchor="middle">26년 7월</text>
+    <text x="140" y="336" font-size="11" fill="#898781" text-anchor="middle">1건 지원</text>
+  </g>
+
+  <!-- Bar 1: 2026-08, total 1, pass 0, fail 1 -->
+  <g>
+    <rect x="248" y="284" width="64" height="16" rx="3" fill="#e34948"/>
+    <text x="280" y="274" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">0%*</text>
+    <text x="280" y="320" font-size="12" fill="#0b0b0b" text-anchor="middle">26년 8월</text>
+    <text x="280" y="336" font-size="11" fill="#898781" text-anchor="middle">1건 지원</text>
+  </g>
+
+  <!-- Bar 2: 2026-09, total 14, pass 2, fail 12 -->
+  <g>
+    <rect x="388" y="268" width="64" height="32" rx="3" fill="#2a78d6"/>
+    <rect x="388" y="76" width="64" height="190" rx="3" fill="#e34948"/>
+    <text x="420" y="66" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">14%*</text>
+    <text x="420" y="320" font-size="12" fill="#0b0b0b" text-anchor="middle">26년 9월</text>
+    <text x="420" y="336" font-size="11" fill="#898781" text-anchor="middle">14건 지원</text>
+  </g>
+
+  <!-- Bar 3: 2026-10, total 8, pass 3, fail 3, pending 2 -->
+  <g>
+    <rect x="528" y="252" width="64" height="48" rx="3" fill="#2a78d6"/>
+    <rect x="528" y="204" width="64" height="46" rx="3" fill="#e34948"/>
+    <rect x="528" y="172" width="64" height="30" rx="3" fill="#b8b6ad"/>
+    <text x="560" y="161" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600">50%**</text>
+    <text x="560" y="320" font-size="12" fill="#0b0b0b" text-anchor="middle">26년 10월</text>
+    <text x="560" y="336" font-size="11" fill="#898781" text-anchor="middle">8건 지원</text>
+  </g>
+
+  <text x="24" y="362" font-size="11" fill="#898781">* 8월 SKT는 선 코테 통과 후 자소서 탈락, 9월 SK하이닉스 AI해커톤은 1차 예선 탈락 건이다.</text>
+  <text x="24" y="378" font-size="11" fill="#898781">** 10월 통과율은 결과 확정 6건 기준(3/6)이며, 2건(SK AX, 크래프톤 AI Companion Team)은 대기·무응답 상태다.</text>
+</svg>
