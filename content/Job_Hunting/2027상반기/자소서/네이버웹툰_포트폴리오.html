@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>배수현 — AI Researcher Portfolio</title>
+<!-- KaTeX for LaTeX Math Rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+:root{
+  --navy:#14283D;
+  --blue:#215482;
+  --blue-mid:#3772A8;
+  --blue-light:#E1EBF5;
+  --blue-pale:#F5F8FC;
+  --accent:#B8860B;
+  --accent-light:#FBF7EC;
+  --gray:#1F242B;
+  --gray-sub:#525E6E;
+  --line:#D6E0EC;
+  --red:#A62626;
+  --green:#1F6B3B;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ width:338.67mm; }
+body{
+  font-family:'Pretendard','Noto Sans CJK KR','Noto Sans KR',sans-serif;
+  color:var(--gray);
+  font-size:9.8pt;
+  line-height:1.6;
+  letter-spacing:-0.015em;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+@page{ size:338.67mm 190.5mm; margin:0; }
+
+/* Standard 16:9 Widescreen (338.67mm x 190.5mm) */
+.page{
+  width:338.67mm;
+  height:190.5mm;
+  position:relative;
+  padding:10mm 15mm 9.5mm 15mm;
+  page-break-after:always;
+  break-after:page;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+}
+.page:last-child{ page-break-after:auto; break-after:auto; }
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:8pt;
+  color:var(--blue);
+  border-bottom:1px solid var(--line);
+  padding-bottom:2.4mm;
+  margin-bottom:3.4mm;
+  flex-shrink:0;
+}
+.topbar .tag-top{
+  font-weight:700;
+  color:#fff;
+  background:var(--navy);
+  padding:1.1mm 3mm;
+  border-radius:1.6mm;
+  font-size:7.6pt;
+  letter-spacing:.03em;
+}
+.topbar .doc-label{ color:var(--gray-sub); font-weight:600; }
+
+.page-num{
+  position:absolute;
+  bottom:4.5mm; right:15mm;
+  font-size:8pt;
+  font-weight:600;
+  color:var(--gray-sub);
+}
+.slide-foot{
+  position:absolute;
+  bottom:4.5mm; left:15mm;
+  font-size:7.4pt;
+  color:#8490A0;
+}
+
+h1,h2,h3{ color:var(--navy); font-weight:700; }
+
+.section-title{
+  font-size:11pt;
+  color:var(--navy);
+  font-weight:700;
+  margin-bottom:2.6mm;
+  display:flex;
+  align-items:baseline;
+  gap:2.2mm;
+}
+.section-title .en{
+  font-size:8pt; font-weight:600; color:var(--blue-mid); letter-spacing:.04em;
+}
+.section-title::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+  margin-left:2mm;
+}
+
+.subhead{
+  font-size:9.3pt; font-weight:700; color:var(--navy);
+  margin:0 0 1.8mm 0;
+}
+
+.muted{ color:var(--gray-sub); }
+.body-text{ font-size:8.9pt; line-height:1.58; }
+.small{ font-size:8.5pt; line-height:1.55; }
+.tiny{ font-size:7.9pt; line-height:1.48; }
+
+ul.bullets{ list-style:none; padding-left:0; }
+ul.bullets li{
+  position:relative;
+  padding-left:3.6mm;
+  margin-bottom:2mm;
+}
+ul.bullets li:last-child{ margin-bottom:0; }
+ul.bullets li::before{
+  content:"";
+  position:absolute; left:0; top:0.62em;
+  width:1.4mm; height:1.4mm;
+  background:var(--blue-mid);
+  border-radius:50%;
+}
+
+.tagrow{ display:flex; flex-wrap:wrap; gap:1.6mm; margin-top:2mm; }
+.tag{
+  font-size:7.5pt;
+  color:var(--blue);
+  background:var(--blue-pale);
+  border:0.5pt solid var(--line);
+  padding:0.7mm 2.4mm;
+  border-radius:2.8mm;
+  white-space:nowrap;
+  font-weight:600;
+}
+.tag-accent{
+  font-size:7.5pt;
+  color:#6B4B00;
+  background:var(--accent-light);
+  border:0.5pt solid #E5C97B;
+  padding:0.7mm 2.4mm;
+  border-radius:2.8mm;
+  white-space:nowrap;
+  font-weight:600;
+}
+
+table{ width:100%; border-collapse:collapse; font-size:8.4pt; }
+th{
+  background:var(--navy);
+  color:#fff;
+  font-weight:600;
+  text-align:left;
+  padding:1.8mm 2.6mm;
+}
+td{
+  padding:1.7mm 2.6mm;
+  border-bottom:0.5pt solid var(--line);
+}
+tr:nth-child(even) td{ background:var(--blue-pale); }
+
+.figure-box{
+  border:0.6pt solid var(--line);
+  border-radius:2.2mm;
+  background:#fff;
+  padding:2.8mm 3.4mm;
+  break-inside:avoid;
+}
+.figure-cap{
+  font-size:7.5pt;
+  color:var(--gray-sub);
+  margin-top:1.2mm;
+  text-align:center;
+}
+
+.project-header{
+  break-inside:avoid;
+  margin-bottom:3.2mm;
+  flex-shrink:0;
+}
+.project-head-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:4mm;
+}
+.project-head-row > div:first-child{ min-width:0; flex:1; }
+.project-kicker{
+  display:inline-block;
+  font-size:7.2pt;
+  font-weight:700;
+  color:#fff;
+  background:var(--blue);
+  padding:0.8mm 2.5mm;
+  border-radius:1.4mm;
+  margin-bottom:1.1mm;
+  letter-spacing:.03em;
+}
+.project-title{
+  font-size:15.6pt;
+  color:var(--navy);
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-0.025em;
+}
+.project-sub{
+  font-size:8.9pt;
+  color:var(--gray-sub);
+  margin-top:1mm;
+}
+.venue-line{
+  font-size:7.9pt;
+  color:var(--navy);
+  font-weight:600;
+  text-align:right;
+  white-space:nowrap;
+  background:var(--blue-pale);
+  border:0.5pt solid var(--line);
+  padding:1.2mm 2.8mm;
+  border-radius:1.8mm;
+}
+
+.cols2{ display:flex; gap:6mm; }
+.cols3{ display:flex; gap:5mm; }
+.col{ flex:1; min-width:0; display:flex; flex-direction:column; }
+
+.badge-circle{
+  width:7.2mm; height:7.2mm;
+  border-radius:50%;
+  border:1.1pt solid var(--blue-mid);
+  background:var(--blue-pale);
+  display:flex; align-items:center; justify-content:center;
+  font-size:7.6pt; font-weight:700; color:var(--navy);
+  flex-shrink:0;
+}
+
+.pillar-card{
+  border:0.6pt solid var(--line);
+  border-left:2.8pt solid var(--blue);
+  border-radius:2mm;
+  background:#fff;
+  padding:2.5mm 3.2mm;
+  margin-bottom:2.2mm;
+}
+.pillar-card:last-child{ margin-bottom:0; }
+
+.profile-box{
+  border:0.6pt solid var(--line);
+  border-left:2.8pt solid var(--navy);
+  border-radius:2mm;
+  background:var(--blue-pale);
+  padding:2.6mm 3.4mm;
+  margin-bottom:2.6mm;
+}
+
+.index-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.8mm 3.4mm;
+}
+.index-card{
+  display:flex;
+  align-items:flex-start;
+  gap:2.5mm;
+  padding:2.4mm 2.8mm;
+  border:0.6pt solid var(--line);
+  border-radius:2.2mm;
+  background:#fff;
+}
+.index-page{
+  font-size:7.1pt;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--blue-light);
+  padding:0.55mm 1.9mm;
+  border-radius:1.2mm;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.callout{
+  margin-top:2.4mm;
+  background:var(--blue-pale);
+  border-left:2.8pt solid var(--blue);
+  padding:2mm 3.2mm;
+  font-size:8.4pt;
+  color:var(--navy);
+  line-height:1.5;
+}
+.callout-accent{
+  margin-top:2.4mm;
+  background:var(--accent-light);
+  border-left:2.8pt solid var(--accent);
+  padding:2mm 3.2mm;
+  font-size:8.4pt;
+  color:#4D3600;
+  line-height:1.5;
+}
+
+code{
+  font-family:'Consolas','JetBrains Mono',monospace;
+  font-size:0.92em;
+  background:var(--blue-pale);
+  padding:0.15mm 1mm;
+  border-radius:0.9mm;
+  color:var(--navy);
+}
+
+/* ===== Screen viewer mode ===== */
+#toolbar{ display:none; }
+@media screen{
+  html,body{ width:auto; min-height:100%; background:#232830; }
+  #toolbar{
+    display:flex; align-items:center; gap:6px;
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    height:44px; padding:0 16px;
+    background:rgba(20,40,61,.97); color:#fff;
+    font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.38);
+  }
+  #toolbar .title{ font-weight:700; margin-right:auto; }
+  #toolbar .zoom-label{ opacity:.85; min-width:48px; text-align:right; margin-right:8px; }
+  #toolbar button{
+    font:inherit; color:#fff; cursor:pointer;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28);
+    border-radius:6px; padding:5px 12px;
+  }
+  #toolbar button:hover{ background:rgba(255,255,255,.24); }
+  #toolbar button.active{ background:#fff; color:var(--navy); font-weight:700; }
+  #viewer{
+    display:flex; flex-direction:column; align-items:center;
+    gap:8mm; padding:44px 0 0 0;
+  }
+  #viewer::before,#viewer::after{ content:""; display:block; height:5mm; flex-shrink:0; }
+  #viewer .page{
+    flex-shrink:0; background:#fff;
+    box-shadow:0 6px 28px rgba(0,0,0,.48);
+  }
+}
+@media print{
+  #toolbar{ display:none !important; }
+  html,body{
+    width:338.67mm;
+    background:#fff;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  #viewer{ display:block; zoom:1 !important; padding:0; }
+  #viewer::before,#viewer::after{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <span class="title">배수현 — AI Researcher Portfolio</span>
+  <span class="zoom-label" id="zoomLabel"></span>
+  <button type="button" data-mode="page" class="active">한 슬라이드 맞춤</button>
+  <button type="button" data-mode="width">너비 맞춤</button>
+  <button type="button" data-mode="100">100%</button>
+  <button type="button" onclick="window.print()">PDF 저장 / 인쇄 (16:9)</button>
+</div>
+
+<div id="viewer">
+
+<!-- ============ SLIDE 1 : COVER & INDEX ============ -->
+<div class="page">
+
+  <div style="position:relative; margin:-10mm -15mm 5mm -15mm; height:32mm; overflow:hidden; flex-shrink:0;
+              background:linear-gradient(112deg,#14283D 0%,#215482 58%,#3772A8 100%);">
+    <svg width="100%" height="100%" viewBox="0 0 1280 124" preserveAspectRatio="none" style="position:absolute; top:0; left:0;">
+      <circle cx="1220" cy="18" r="130" fill="#ffffff" opacity="0.07"/>
+      <circle cx="1165" cy="40" r="80" fill="#ffffff" opacity="0.1"/>
+    </svg>
+    <div style="position:absolute; left:15mm; right:15mm; top:5.8mm; color:#fff; display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-size:8pt; letter-spacing:.16em; opacity:.88; font-weight:600;">AI RESEARCHER PORTFOLIO</div>
+        <div style="font-size:23pt; font-weight:700; margin-top:1.4mm;">배 수 현 &nbsp;<span style="font-size:11.5pt; font-weight:400; color:#DCE7F3;">Suhyun Bae &nbsp;|&nbsp; 고려대 수학과 석사 (Mathematical Data Science)</span></div>
+      </div>
+      <div style="font-size:8.4pt; opacity:.95; text-align:right; line-height:1.6;">
+        <div>baeshstar@gmail.com &nbsp;|&nbsp; 010&#8209;3357&#8209;4231</div>
+        <div>
+          <a href="https://scholar.google.com/citations?user=WX1-6eUAAAAJ&hl=ko" target="_blank" style="color:#fff; text-decoration:none; border-bottom:0.5pt solid rgba(255,255,255,0.6);">Google Scholar</a> &nbsp;|&nbsp;
+          <a href="https://github.com/Ricepunchb" target="_blank" style="color:#fff; text-decoration:none; border-bottom:0.5pt solid rgba(255,255,255,0.6);">github.com/Ricepunchb</a> &nbsp;|&nbsp;
+          <a href="https://linkedin.com/in/suhyun-bae-869043286" target="_blank" style="color:#fff; text-decoration:none; border-bottom:0.5pt solid rgba(255,255,255,0.6);">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1; gap:6.5mm;">
+    <!-- Left Column: Profile & 3 Research Clusters -->
+    <div class="col" style="flex:0.39;">
+      <div class="section-title">학력 및 요약 <span class="en">Profile</span></div>
+
+      <div class="profile-box">
+        <div class="small" style="color:var(--gray); line-height:1.58;">
+          • <b>고려대 수학과 석사</b> (Mathematical Data Science, <b>GPA 4.19/4.5</b>)<br/>
+          • <b>고려대 수학과 학사</b> (GPA 3.50/4.5 | 선형대수·정수론·대수·해석학)<br/>
+          • <b>논문 4편</b> (NeurIPS '25 W 1저자, ICML '26 W 공동 1저자, ICCV '25 W 3저자, KCC '24 1저자)<br/>
+          • <b>특허 3건</b> 출원 | 2025 SCPC 상위 9% | OPIc IH
+        </div>
+      </div>
+
+      <div class="section-title">핵심 연구 분야 <span class="en">3 Research Clusters</span></div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">1. Representation Learning</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          대수정수론(AOE), 단순 푸리에 위상 회전(PFE), 은닉 특징 복원(OPC), 환각 유형 분류(KCC)로 모델 표현과 신뢰성을 다룹니다.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">2. Efficient Deep Learning</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          2.74B VLM 경량화·파인튜닝(메모리 75%↓), LLM Compression(EXAONE4), 복합 제약 베이지안 최적화(전사 도입)를 수행했습니다.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">3. Autonomous Agents</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          로컬 SLM·Gemini 결합 금융투자 에이전트(4계좌·주 약 5% 수익), 3자 분업 연구 루프(Openresearch), Lean4 에이전트(PFVL)를 구현했습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: 2x4 Index -->
+    <div class="col" style="flex:0.61;">
+      <div class="section-title">포트폴리오 목차 <span class="en">Contents</span></div>
+
+      <div class="index-grid" style="flex:1; align-content:start;">
+        <div class="index-card" style="border-color:#B8860B;">
+          <span class="badge-circle">01</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">Finance Jarvis</div>
+              <span class="index-page">Slide 2</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 100% | 4계좌 2개월 이상 운영 · 279 Test</b><br/>
+              로컬 SLM <b>76.9% 무료 처리</b>, 국내 <b>+33.46%</b> · 미국 <b>+116.89%</b>, 주 약 5% 수익
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle" style="font-size:6.8pt;">02|03</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">OpenResearch &amp; PFVL</div>
+              <span class="index-page">Slide 3</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>각 기여도 100% | 에이전트 및 다중 LLM</b><br/>
+              Claude/Gemini 분업·Git 스냅샷 루프 + 5종 LLM 비교(ProofNet <b>2배</b>)
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle" style="font-size:6.8pt;">04|05</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">2025 SCPC VLM &amp; KCC 2024</div>
+              <span class="index-page">Slide 4</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 100% (상위 9%) | 1저자 논문</b><br/>
+              2.74B VLM 파인튜닝(메모리 <b>75%↓</b>) + QA 환각 5유형·평가지표 한계
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">06</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">AOE: Adele Ring 수치 임베딩</div>
+              <span class="index-page">Slide 5</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 100% | NeurIPS 2025 W (1저자)</b><br/>
+              실수·<i>p</i>진수 결정론적 텐서 표현, ACD 13세팅 평균 <b>66.9% → 91.1%</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">07</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">PFE: 단순 푸리에 대수 표현</div>
+              <span class="index-page">Slide 6</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 50% | ICML 2026 W (공동 1저자)</b><br/>
+              50:50 분업(대수 이론 코드 구현 전담), 소거 하락폭 <b>60~92%p</b> 검증
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">08</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">KOLON-BO 제약 다목적 최적화</div>
+              <span class="index-page">Slide 7</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 40% | 전사 도입 · 특허 출원</b><br/>
+              AutoML 단독 구현·GP 정합, DRS 샘플링, 3,570회 벤치마크 <b>1.3~2.2배</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">09</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">OPC: 데이터 삭제(언러닝) 검증</div>
+              <span class="index-page">Slide 8</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>기여도 25% | ICCV 2025 W (3저자) · 특허 2건</b><br/>
+              은닉층 특징 역매핑 검증 실험 수행, 원점 수축 심층 망각 입증
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle" style="font-size:6.8pt;">경력</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">연구·실무 경력 &amp; AI Grand Challenge</div>
+              <span class="index-page">Slide 9</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>고려대 연구원 · SK매직 인턴 · 7위(기여도 8%)</b><br/>
+              BO+LLM 자율 실험, IDW 공간 보간, QA 3,000건 JSON 자동 추출
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">배수현 | AI Researcher Portfolio</div>
+  <div class="page-num">1 / 9</div>
+</div>
+
+<!-- ============ SLIDE 2 : PROJECT 01 - FINANCE JARVIS ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">01 — Finance Jarvis: 비정형 데이터 기반 자동 금융투자 에이전트</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 01 | 기여도 100% (1인 기획·설계·2개월 이상 실운영, AI 코딩 협업)</span>
+        <div class="project-title">Finance Jarvis — 멀티 브로커 · 로컬 SLM 3단계 라우팅 AI 트레이딩 플랫폼</div>
+        <div class="project-sub">한국투자·메리츠 국내외 4개 계좌와 중앙 인텔리전스(5개 프로세스)에서 로컬 SLM과 비정형 데이터 전략을 결합해 2개월 이상 무중단 운영 중인 플랫폼</div>
+      </div>
+      <div class="venue-line">2026.09 – 현재 | 개인 프로젝트</div>
+    </div>
+  </div>
+
+  <div class="subhead">시스템 파이프라인 — 중앙 Intel · 로컬 SLM(System1) 3단계 라우팅 | 국내 수급·미국 3분할 전략 | 멀티 브로커 안전 실행 및 투자 판단 복기</div>
+  <div class="figure-box" style="margin-bottom:3.4mm;">
+    <svg viewBox="0 0 920 112" width="100%" height="122">
+      <defs>
+        <marker id="fj1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker>
+        <marker id="fj2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A62626"/></marker>
+      </defs>
+
+      <rect x="8" y="10" width="176" height="52" rx="4" fill="#E1EBF5" stroke="#A6BDD8" stroke-width="0.9"/>
+      <text x="96" y="28" font-size="8.4" fill="#14283D" text-anchor="middle" font-weight="700">1. 중앙 Intel · 3단계 AI</text>
+      <text x="96" y="42" font-size="7.1" fill="#525E6E" text-anchor="middle">로컬 SLM 76.9% (무료, 22.5ms)</text>
+      <text x="96" y="54" font-size="7.1" fill="#215482" text-anchor="middle" font-weight="700">Gemini · 주간 $0.22~$0.96</text>
+      <line x1="184" y1="36" x2="204" y2="36" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="206" y="10" width="176" height="52" rx="4" fill="#215482"/>
+      <text x="294" y="28" font-size="8.4" fill="#fff" text-anchor="middle" font-weight="700">2. 국내 수급 · 미국 3분할</text>
+      <text x="294" y="42" font-size="7.1" fill="#E1EBF5" text-anchor="middle">정량 + 뉴스·리포트 비정형 결합</text>
+      <text x="294" y="54" font-size="7.1" fill="#F2D06B" text-anchor="middle" font-weight="700">실전·백테스터 동일 로직 공유</text>
+      <line x1="382" y1="36" x2="402" y2="36" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="404" y="10" width="164" height="52" rx="4" fill="#3772A8"/>
+      <text x="486" y="28" font-size="8.4" fill="#fff" text-anchor="middle" font-weight="700">3. 멀티 브로커 안전 실행</text>
+      <text x="486" y="42" font-size="7.1" fill="#EAF1F8" text-anchor="middle">한국투자·메리츠 중복 방지</text>
+      <text x="486" y="54" font-size="7.1" fill="#EAF1F8" text-anchor="middle">주문 의도 선기록 · 실잔고 대조</text>
+      <line x1="568" y1="36" x2="588" y2="36" stroke="#A62626" stroke-width="1.4" marker-end="url(#fj2)"/>
+
+      <rect x="590" y="10" width="150" height="52" rx="4" fill="#FCEAEA" stroke="#A62626" stroke-width="1"/>
+      <text x="665" y="28" font-size="8.4" fill="#A62626" text-anchor="middle" font-weight="700">불확실 시 자동 정지</text>
+      <text x="665" y="42" font-size="7.1" fill="#A62626" text-anchor="middle">체결 모호 시 추가 주문 차단</text>
+      <text x="665" y="54" font-size="7.1" fill="#A62626" text-anchor="middle">-6% 손절 · 50% 분할 익절</text>
+      <line x1="740" y1="36" x2="760" y2="36" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="762" y="10" width="150" height="52" rx="4" fill="#14283D"/>
+      <text x="837" y="28" font-size="8.4" fill="#F2D06B" text-anchor="middle" font-weight="700">전수 복기 · 통합 관제</text>
+      <text x="837" y="42" font-size="7.1" fill="#fff" text-anchor="middle">10,061건 판단 기록 감사</text>
+      <text x="837" y="54" font-size="7.1" fill="#DCE7F3" text-anchor="middle">2,006사이클 · 412건 실체결</text>
+
+      <rect x="8" y="74" width="904" height="30" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="0.9"/>
+      <text x="460" y="93" font-size="8.2" fill="#4D3600" text-anchor="middle" font-weight="700">실행 경계 및 비용 통제: AI는 제안만 수행(회전율 20%·종목당 10%p 초과 시 전체 반려) + 주간 $1.50 예산 상한 초과 시 자동 차단</text>
+    </svg>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.98;">
+      <div class="subhead">비용 통제 · 실운영 트러블슈팅 및 전략 최적화</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>로컬 소형 모델(SLM) 비용 절감</b>: RTX 3090 벤치마크와 사전 병행 검증으로 로컬 SLM을 도입해 3,200건 중 <b>76.9%를 무료(22.5ms)</b>로 처리, 주간 API 비용을 <b>＄0.22~＄0.96</b>로 90% 이상 줄였습니다.</li>
+          <li><b>실운영 안정화 (4계좌 · 279 Test)</b>: 10,061건 판단 기록으로 83사이클(3일) API 호출 누락 버그·멀티 계좌 웹소켓 충돌·테스트 실주문 위험을 해소하고 2개월 이상 무중단 운영 중입니다.</li>
+          <li><b>비정형 데이터 결합 전략</b>: 국내 수급·뉴스·리포트 점수 결합(5일 재매수 금지·추세 필터·50% 분할 익절)과 미국 3분할(Core 65%·배당가드 30%·국채 쉴드) 동일 로직 엔진을 구축했습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.02;">
+      <div class="subhead">국내·미국 정밀 백테스트 검증 (거래비용·배당세·정수 1주 반영)</div>
+      <table>
+        <tr><th>백테스트 전략 및 기간</th><th>누적 수익률</th><th>벤치마크 대비</th><th>샤프 / 주요 지표</th></tr>
+        <tr><td><b>국내 6M (초기)</b></td><td>−10.45%</td><td>−16.24%p</td><td>−0.42 (손절 35회)</td></tr>
+        <tr><td><b>국내 6M (최적화 후)</b></td><td><b>+33.46%</b></td><td><b>+27.67%p</b> (S&amp;P)</td><td><b>2.03</b> (손절 <b>−71.4%</b>)</td></tr>
+        <tr><td><b>국내 1Y 장기</b></td><td><b>+101.14%</b></td><td><b>+89.22%p</b> (S&amp;P)</td><td><b>1.96</b> (승률 61.5%)</td></tr>
+        <tr style="background:#E1EBF5;"><td><b>미국 3분할 3Y (세후)</b></td><td><b>+116.89%</b></td><td>세전 <b>+126.14%</b></td><td><b>1.63</b> (IS +68.1 / OOS +29.6)</td></tr>
+      </table>
+
+      <div class="callout-accent" style="margin-top:auto;">
+        <b>핵심 성과</b>: 2개월 이상 무중단 운영(<b>2,006사이클·10,061건 판단 기록·412체결</b>)과 로컬 SLM 76.9% 비용 절감을 달성했으며, 현재 실운영 서비스로서 <b>매주 약 5%의 실제 수익</b>을 기록 중입니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">01 | Finance Jarvis (Python, FastAPI, asyncio, WebSockets, SQLite, Gemini API, Local SLM, Streamlit)</div>
+  <div class="page-num">2 / 9</div>
+</div>
+
+<!-- ============ SLIDE 3 : PROJECT 02 (OPENRESEARCH) & 03 (PFVL) ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">02/03 — 다중 에이전트 연구 인프라 (OpenResearch) &amp; 다중 LLM 검증 에이전트 (PFVL)</span>
+  </div>
+
+  <div class="cols2" style="flex:1; gap:6.5mm;">
+    <!-- Left Column: Openresearch -->
+    <div class="col" style="flex:1; border-right:0.6pt solid var(--line); padding-right:6mm;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 02 | 기여도 100% (단독 구축 · 2026.10 – 현재)</span>
+        <div class="project-title" style="font-size:14.2pt;">OpenResearch 다중 에이전트 연구 인프라</div>
+        <div class="project-sub" style="font-size:8.4pt;">모델 강점별 역할 분담(Claude·Gemini)과 Git 스냅샷 문맥 관리 기반 24시간 연구 루프</div>
+      </div>
+
+      <div class="figure-box" style="margin-bottom:3mm; padding:2.4mm;">
+        <svg viewBox="0 0 410 74" width="100%" height="80">
+          <defs><marker id="or1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+          <rect x="4" y="10" width="82" height="52" rx="4" fill="#14283D"/>
+          <text x="45" y="31" font-size="8.2" fill="#F2D06B" text-anchor="middle" font-weight="700">PI (Human)</text>
+          <text x="45" y="46" font-size="7" fill="#fff" text-anchor="middle">연구 목표·리뷰</text>
+          <line x1="86" y1="36" x2="104" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="106" y="10" width="92" height="52" rx="4" fill="#215482"/>
+          <text x="152" y="31" font-size="8.2" fill="#fff" text-anchor="middle" font-weight="700">Builder (Claude)</text>
+          <text x="152" y="46" font-size="7" fill="#E1EBF5" text-anchor="middle">가설·코드 구현</text>
+          <line x1="198" y1="36" x2="216" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="218" y="10" width="94" height="52" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="1"/>
+          <text x="265" y="31" font-size="8.2" fill="#4D3600" text-anchor="middle" font-weight="700">감사 (Gemini)</text>
+          <text x="265" y="46" font-size="7" fill="#A62626" text-anchor="middle" font-weight="700">승인 해시 발급</text>
+          <line x1="312" y1="36" x2="330" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="332" y="10" width="74" height="52" rx="4" fill="#FCEAEA" stroke="#A62626" stroke-width="1"/>
+          <text x="369" y="31" font-size="8" fill="#A62626" text-anchor="middle" font-weight="700">실행 게이트</text>
+          <text x="369" y="46" font-size="7" fill="#A62626" text-anchor="middle" font-weight="700">무단 연산 0건</text>
+        </svg>
+      </div>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>모델별 역할 분리 &amp; 실행 통제</b>: Claude(가설·코드 구현)와 Gemini(비판적 감사)로 역할을 나누고, 감사의 암호화 승인 해시가 검증된 계획만 3대 GPU에서 실행되게 설계했습니다.</li>
+          <li><b>Git 스냅샷 메모리 관리</b>: 장기 루프의 컨텍스트 폭증을 막기 위해 상태 갱신 직전 Git 커밋으로 이력을 보존하면서 활성 프롬프트를 압축 유지합니다.</li>
+          <li><b>2단계 문헌 검증</b>: alphaXiv API 수집 후 웹 브라우징 에이전트로 실존 여부를 교차 검증해 인용 환각을 차단했습니다.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag">SSH · tmux</span><span class="tag">Git Context Snapshotting</span><span class="tag">Multi-Agent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: PFVL -->
+    <div class="col" style="flex:1;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 03 | 기여도 100% (단독 기획·구현·실험 · 2025.05–06)</span>
+        <div class="project-title" style="font-size:14.2pt;">PFVL: 다중 LLM 비교 및 Lean4 검증 에이전트</div>
+        <div class="project-sub" style="font-size:8.4pt;">5종 상용 LLM 실증 비교 및 외부 컴파일러 피드백 기반 순수 Python 자가 수정 루프</div>
+      </div>
+
+      <table style="margin-bottom:3mm;">
+        <tr><th>벤치마크 (Claude Opus 4 기준)</th><th>Zero-Shot</th><th>PFVL (최대 3회 수정)</th></tr>
+        <tr><td><b>ProofNet (371문항)</b></td><td>4.58% (17개)</td><td><b>8.63% (32개) | 약 2배</b></td></tr>
+        <tr><td><b>MiniF2F 전체 (488문항)</b></td><td>17.21% (84개)</td><td><b>19.26% (94개)</b></td></tr>
+        <tr><td><b>MiniF2F Algebra (70문항)</b></td><td>74.29% (52개)</td><td><b>88.57% (62개)</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>프레임워크 독립 상태머신</b>: 기성 에이전트 프레임워크 없이 순수 Python으로 3단계 파이프라인(단계 분해 → 점진적 코드 생성 → 컴파일러 <code>stderr</code> 기반 최대 3회 자가 수정)을 구현했습니다.</li>
+          <li><b>5종 상용 LLM 비교 인사이트</b>: GPT-4o, Claude Opus 4, Gemini 2.0 Flash, Perplexity Sonar, o4-mini의 추론·코드 생성 특성을 비교해 모델별 강약점을 정량 검증했습니다.</li>
+          <li><b>추론 시간 신호 규명</b>: 유효한 증명 코드 생성 시의 추론 시간이 오류 코드 대비 <b>약 57% 짧음</b>을 밝혀 조기 신뢰도 판별 근거를 제시했습니다.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag">Python</span><span class="tag">Lean4</span><span class="tag">5종 LLM API 비교</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">02/03 | Openresearch (SSH, tmux, Claude/Gemini API) &amp; PFVL (Python, Lean4, 다중 LLM API)</div>
+  <div class="page-num">3 / 9</div>
+</div>
+
+<!-- ============ SLIDE 4 : PROJECT 04 (2025 SCPC VLM) & 05 (KCC 2024) ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">04/05 — 멀티모달 VLM 파인튜닝·경량화 (2025 SCPC) &amp; LLM 환각 유형·평가지표 한계 (KCC 2024)</span>
+  </div>
+
+  <div class="cols2" style="flex:1; gap:6.5mm;">
+    <!-- Left Column: 2025 SCPC VLM -->
+    <div class="col" style="flex:1; border-right:0.6pt solid var(--line); padding-right:6mm;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 04 | 기여도 100% (개인 참가 · 2025.06–08)</span>
+        <div class="project-title" style="font-size:14.2pt;">2025 SCPC: 온디바이스 VLM 경량화</div>
+        <div class="project-sub" style="font-size:8.4pt;">3B 미만 단일 GPU 제약에서 KOSMOS-2 + Flan-T5 Two-Stage 멀티모달 파이프라인 설계</div>
+      </div>
+
+      <div class="figure-box" style="margin-bottom:3mm; padding:2.4mm;">
+        <svg viewBox="0 0 410 74" width="100%" height="80">
+          <defs><marker id="sc1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+          <rect x="4" y="10" width="72" height="52" rx="4" fill="#E1EBF5" stroke="#A6BDD8" stroke-width="0.9"/>
+          <text x="40" y="31" font-size="7.6" fill="#14283D" text-anchor="middle" font-weight="700">이미지 입력</text>
+          <text x="40" y="46" font-size="6.7" fill="#525E6E" text-anchor="middle">+ 5지선다 질의</text>
+          <line x1="76" y1="36" x2="94" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#sc1)"/>
+
+          <rect x="96" y="10" width="106" height="52" rx="4" fill="#215482"/>
+          <text x="149" y="29" font-size="7.4" fill="#fff" text-anchor="middle" font-weight="700">1. KOSMOS-2 (1.95B)</text>
+          <text x="149" y="44" font-size="6.7" fill="#E1EBF5" text-anchor="middle">조밀한 시각 캡션 추출</text>
+          <text x="149" y="55" font-size="6.6" fill="#F2D06B" text-anchor="middle">4-bit QLoRA 파인튜닝</text>
+          <line x1="202" y1="36" x2="218" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#sc1)"/>
+
+          <rect x="220" y="10" width="102" height="52" rx="4" fill="#3772A8"/>
+          <text x="271" y="29" font-size="7.4" fill="#fff" text-anchor="middle" font-weight="700">2. Flan-T5 (0.78B)</text>
+          <text x="271" y="44" font-size="6.7" fill="#EAF1F8" text-anchor="middle">캡션·선지 비교 추론</text>
+          <text x="271" y="55" font-size="6.6" fill="#F2D06B" text-anchor="middle">커리큘럼 러닝 안정화</text>
+          <line x1="322" y1="36" x2="338" y2="36" stroke="#215482" stroke-width="1.3" marker-end="url(#sc1)"/>
+
+          <rect x="340" y="10" width="66" height="52" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="1"/>
+          <text x="373" y="31" font-size="7.9" fill="#4D3600" text-anchor="middle" font-weight="700">상위 9%</text>
+          <text x="373" y="46" font-size="6.9" fill="#6B4B00" text-anchor="middle">23위 본선</text>
+        </svg>
+      </div>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>역할 분리 설계</b>: 소형 단일 모델의 정렬 붕괴를 막기 위해 시각 묘사(1.95B)와 언어 추론(0.78B)을 직렬 분리한 총 <b>2.74B 파이프라인</b>을 직접 파인튜닝했습니다.</li>
+          <li><b>하드웨어 인식 최적화</b>: 4-bit QLoRA, Flash Attention v2, <code>torch.compile</code> 커널 퓨전을 결합해 <b>VRAM 사용량 약 75% 절감</b> 및 <b>추론 속도 1.2배 향상</b>을 달성해 본선(상위 9%, 23위)에 올랐습니다.</li>
+          <li><b>경량화 심화 (LG Aimers 8기)</b>: Pruning·Quantization 과정 이수 후 EXAONE4-1.2B 경량화 해커톤을 완수했습니다.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag-accent">2025 SCPC 상위 9%</span><span class="tag">QLoRA</span><span class="tag">Flash Attention v2</span><span class="tag">VLM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: KCC 2024 -->
+    <div class="col" style="flex:1;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 05 | 1저자 논문 · 포스터 발표 (2024.06 · 제주)</span>
+        <div class="project-title" style="font-size:14.2pt;">KCC 2024: QA 환각 분류 및 지표 한계</div>
+        <div class="project-sub" style="font-size:8.4pt;">LLM 질의응답 생성 환각의 5유형 체계화 및 기존 텍스트 유사도 평가 지표의 사각지대 규명</div>
+      </div>
+
+      <table style="margin-bottom:3mm;">
+        <tr><th>환각 유형 분류 (5단계 트리)</th><th>특징</th><th>기존 지표(BLEU 등) 탐지</th></tr>
+        <tr><td><b>유형 1~2. 문장·문맥 붕괴</b></td><td>문법 깨짐 / 맥락 이탈</td><td>부분 탐지 가능</td></tr>
+        <tr><td><b>유형 3. 사실 불일치</b></td><td>존재하지 않는 개체·수치</td><td>표면 유사도 착시</td></tr>
+        <tr style="background:#FCEAEA;"><td><b>유형 4~5. 조건 누락·인과 역전</b></td><td>문장은 유창하나 논리·설정 충돌</td><td><b>심각한 탐지 실패</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>유형별 평가 한계 입증</b>: BLEU, METEOR, ROUGE-L 같은 기존 문자열 유사도 지표가 유창하지만 핵심 조건·인과가 틀린 환각(유형 4·5)을 걸러내지 못함을 실험으로 증명했습니다.</li>
+          <li><b>QA 환각 유형 체계화</b>: LLM 질의응답 생성에서 발생하는 환각을 5단계 트리로 분류하고, 각 유형별 특징과 기존 지표의 탐지 가능성을 정리했습니다.</li>
+        </ul>
+        <div class="callout" style="margin-top:auto;">
+          <b>논문 정보</b>: <i>Exploring Hallucination Types in Question-Answering Generation and Limitation of Text Metrics</i> (KCC 2024, pp. 450–452, 1저자)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">04/05 | 2025 SCPC (PyTorch, Hugging Face, QLoRA, Flash Attention v2) &amp; KCC 2024 (1저자)</div>
+  <div class="page-num">4 / 9</div>
+</div>
+
+<!-- ============ SLIDE 5 : PROJECT 06 - AOE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">06 — AOE: Adelic Operation-preserved Embeddings (기여도 100%, NeurIPS 2025 W 1저자)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 06 | 기여도 100% (1저자 단독 설계·구현·발표 · 2025.07–12)</span>
+        <div class="project-title">Adelic Operation-preserved Embeddings (AOE)</div>
+        <div class="project-sub">유리수를 실수와 소수별 <i>p</i>진수로 동시에 전개해, 추가 학습 파라미터 없이 수학 추론 정확도를 높인 결정론적 수치 임베딩</div>
+      </div>
+      <div class="venue-line">NeurIPS 2025 Workshop MATH-AI (미국 샌디에고) | 1저자 발표</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.95;">
+      <div class="subhead">Adele Ring 정의 및 연산 보존 성질</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        BPE 토크나이저가 숫자를 임의로 분절해 대수 규칙을 깨뜨리는 문제를 풀기 위해, 유리수 $q \in \mathbb{Q}$를 실수($\mathbb{R}$)와 $p$진수($\mathbb{Q}_p$)로 동시 표현하는 Adele Ring을 도입했습니다.
+        <div style="text-align:center; margin:1.8mm 0; font-size:9.6pt; color:var(--navy); font-weight:600;">
+          $$\mathbb{A}_{\mathbb{Q}} := \mathbb{R} \times {\prod_{p \in \mathbb{P}}}' (\mathbb{Q}_p, \mathbb{Z}_p)$$
+        </div>
+        <div class="tiny muted">• 예시 ($q=7/5$, 학습 파라미터 0개): $(1.4_{\mathbb{R}},\; \dots 11011_2,\; \dots 01212_3,\; 1.2_5,\; \dots 54130_7)$</div>
+      </div>
+
+      <div class="subhead">AOE 텐서 및 2D 위치 인코딩 구조</div>
+      <div class="figure-box" style="flex:1; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 380 218" width="100%" height="205">
+          <rect x="4" y="24" width="44" height="28" rx="4" fill="#215482"/>
+          <text x="26" y="42" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">7/5</text>
+
+          <line x1="48" y1="38" x2="82" y2="18" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="50" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="82" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="128" stroke="#A6BDD8" stroke-width="1.3"/>
+
+          <rect x="82" y="6" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="21" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">Real</text>
+          <rect x="140" y="6" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="21" font-size="8.4" fill="#222" text-anchor="middle">[0, 0, 0, 0, 1.4]</text>
+
+          <rect x="82" y="38" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="53" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">2-adic</text>
+          <rect x="140" y="38" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="53" font-size="8.4" fill="#222" text-anchor="middle">[1, 1, 0, 1, 1]</text>
+
+          <rect x="82" y="70" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="85" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">3-adic</text>
+          <rect x="140" y="70" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="85" font-size="8.4" fill="#222" text-anchor="middle">[0, 1, 2, 1, 2]</text>
+
+          <rect x="82" y="116" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="131" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">7-adic</text>
+          <rect x="140" y="116" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="131" font-size="8.4" fill="#222" text-anchor="middle">[5, 4, 1, 3, 0]</text>
+
+          <line x1="258" y1="74" x2="288" y2="74" stroke="#215482" stroke-width="1.5" marker-end="url(#aoe1)"/>
+          <defs><marker id="aoe1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+
+          <rect x="294" y="24" width="68" height="100" rx="3" fill="#215482"/>
+          <rect x="294" y="24" width="68" height="20" fill="#E1EBF5"/>
+          <rect x="294" y="44" width="68" height="20" fill="#B5CCE6"/>
+          <rect x="294" y="64" width="68" height="20" fill="#7DA4CE"/>
+          <rect x="294" y="84" width="68" height="20" fill="#467BB0"/>
+          <text x="328" y="16" font-size="9" fill="#525E6E" text-anchor="middle" font-weight="700">A(7/5)</text>
+
+          <text x="8" y="164" font-size="7.9" fill="#14283D" font-weight="700">2D 위치 인코딩: PE_seq(k) ⊕ PE_row(소수 i) ⊕ PE_col(자릿수 j)</text>
+          <rect x="8" y="174" width="116" height="20" rx="3" fill="#B5CCE6"/>
+          <text x="66" y="187" font-size="7.8" fill="#14283D" text-anchor="middle" font-weight="600">시퀀스 위치 k</text>
+          <rect x="132" y="174" width="116" height="20" rx="3" fill="#7DA4CE"/>
+          <text x="190" y="187" font-size="7.8" fill="#14283D" text-anchor="middle" font-weight="600">소수 기저 i</text>
+          <rect x="256" y="174" width="116" height="20" rx="3" fill="#215482"/>
+          <text x="314" y="187" font-size="7.8" fill="#fff" text-anchor="middle" font-weight="600">p진 자릿수 j</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.05;">
+      <div class="subhead">실험 설계 (From-Scratch 6-Layer Transformer)</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        표준 <code>nn.Embedding</code>을 제거하고 결정론적 AOE 텐서와 2D 위치 인코딩으로 통째로 교체했습니다. 모델 크기는 6-layer 인코더($d=128$, 8 heads)이며, 수열·행렬의 대수적 규칙성을 추론하는 ACD 6개 과제(13개 세팅)에서 분류 정확도를 비교했습니다.
+      </div>
+
+      <div class="subhead">ACD 벤치마크 분류 정확도 (%)</div>
+      <table>
+        <tr><th>과제 (Algebraic Combinatorics)</th><th>세팅</th><th>Baseline (nn.Embedding)</th><th>AOE (Training-Free)</th></tr>
+        <tr><td>Lattice paths</td><td>n = 12</td><td>66.50%</td><td><b>78.44%</b> (+11.94%p)</td></tr>
+        <tr><td>Weaving patterns</td><td>n = 7</td><td>51.53%</td><td><b>100.00%</b></td></tr>
+        <tr><td>Schubert polynomials</td><td>n = 6</td><td>50.00%</td><td><b>99.96%</b> (+49.96%p)</td></tr>
+        <tr><td>mHeight of permutations</td><td>n = 10</td><td>94.15%</td><td><b>99.66%</b> (+5.51%p)</td></tr>
+        <tr style="background:#E1EBF5;"><td><b>전체 6개 과제 (13개 세팅) 평균</b></td><td><b>All</b></td><td><b>66.9%</b></td><td><b>91.1% (+24.2%p)</b></td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>핵심 결과</b>: 임베딩 학습 파라미터를 0개로 줄이고도 평균 정확도를 <b>66.9%에서 91.1%</b>(약 66% → 92%)로 높였습니다. (후속으로 기성 모델과 Adele 임베딩을 직접 결합하는 연구를 이어가고 있습니다.)
+      </div>
+      <div class="tagrow">
+        <span class="tag-accent">NeurIPS 2025 W (1저자)</span><span class="tag">Python · PyTorch</span><span class="tag">Training-Free</span><span class="tag">2D Positional Encoding</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">06 | AOE: Adelic Operation-preserved Embeddings (기여도 100%, Python, PyTorch, LaTeX)</div>
+  <div class="page-num">5 / 9</div>
+</div>
+
+<!-- ============ SLIDE 6 : PROJECT 07 - PFE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">07 — PFE: Prime Fourier Embeddings (기여도 50%, ICML 2026 W 공동 1저자 · 자소서 3번 협업 사례)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 07 | 기여도 50% (공동 1저자 · 대수 이론 코드 구현 전담 50:50 분업 · 2026.01–07)</span>
+        <div class="project-title">Prime Fourier Embeddings (PFE)</div>
+        <div class="project-sub">단순 푸리에 위상 회전 인코딩 구조를 채택해 소수 채널별 독립 분해(Block-Diagonal)를 Schur's Lemma와 실험으로 입증</div>
+      </div>
+      <div class="venue-line">ICML 2026 Workshop AI4MATH (서울) | 공동 1저자 발표</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.96;">
+      <div class="subhead">수리적 정식화 및 블록 대각 분해 구조</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        정수 $a \in \mathbb{Z}$를 각 소수 $p$와 깊이 $d$의 단위원($S^1$) 위 회전으로 인코딩해 AOE의 이산 경계 불연속성을 해소했습니다.
+        <div style="text-align:center; margin:1.6mm 0; font-size:9.2pt; color:var(--navy); font-weight:600;">
+          $$\text{PFE}_{p,d}(a) = \left[\cos\!\left(\frac{2\pi a}{p^{d+1}}\right),\; \sin\!\left(\frac{2\pi a}{p^{d+1}}\right)\right] \in \mathbb{R}^2$$
+        </div>
+        <div style="background:var(--accent-light); border:0.5pt solid #E5C97B; border-radius:1.8mm; padding:2.2mm 2.8mm; margin-top:2mm;">
+          <b style="color:var(--navy);">Block-Diagonal 분해 (Schur's Lemma)</b><br/>
+          서로 다른 소수 채널은 $\mathbb{Z}/N\mathbb{Z}$ 이동 작용 $\rho(b)$의 비동형 기약 표현이므로, 등변 선형 연산 $T$는 간섭 없이 독립 블록으로 분해됩니다.
+          <div style="text-align:center; margin-top:1mm; font-weight:700; color:var(--blue); font-size:9pt;">
+            $$T \circ \rho(b) = \rho(b) \circ T \implies T = \bigoplus_{p,\, d} T_{p, d}$$
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead">협업 및 역할 분담 (50:50 분업)</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>기술 논의와 빠른 전환</b>: 초기 오디오 주파수 파싱형 제안 대신, 마감 일정 내 수학적 성질 입증이 유리한 공저자의 단순 푸리에 구조를 받아들여 50:50 분업으로 전환했습니다.</li>
+          <li><b>본인 기여 (50%)</b>: 공저자가 실험 및 수식 검증을 맡고, 본인은 채택된 구조의 <b>추상적 대수학 이론을 코드로 구현하는 일을 전담</b>해 검증을 완수했습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.04;">
+      <div class="subhead">소수별 회전 채널 및 상호 간섭 없는 블록 대각 구조</div>
+      <div class="figure-box" style="margin-bottom:3mm;">
+        <svg viewBox="0 0 420 132" width="100%" height="145">
+          <rect x="6" y="6" width="44" height="22" rx="4" fill="#E5C97B"/>
+          <text x="28" y="21" font-size="9" fill="#14283D" text-anchor="middle" font-weight="700">p=3</text>
+          <rect x="56" y="6" width="358" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.7"/>
+          <text x="235" y="21" font-size="8.2" fill="#222" text-anchor="middle">cos(2πa/3¹), sin(2πa/3¹)  |  cos(2πa/3²), sin(2πa/3²)  |  …</text>
+
+          <rect x="6" y="34" width="44" height="22" rx="4" fill="#9CC7A0"/>
+          <text x="28" y="49" font-size="9" fill="#123A20" text-anchor="middle" font-weight="700">p=5</text>
+          <rect x="56" y="34" width="358" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.7"/>
+          <text x="235" y="49" font-size="8.2" fill="#222" text-anchor="middle">cos(2πa/5¹), sin(2πa/5¹)  |  cos(2πa/5²), sin(2πa/5²)  |  …</text>
+
+          <rect x="6" y="70" width="408" height="56" rx="4" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="18" y="87" font-size="8.4" fill="#14283D" font-weight="700">등변 연산자 T의 Block-Diagonal 독립 구조 (Off-diagonal 간섭 = 0)</text>
+          <rect x="18" y="95" width="90" height="24" rx="3" fill="#E5C97B"/>
+          <text x="63" y="111" font-size="8.2" fill="#14283D" text-anchor="middle" font-weight="700">Block T_(p=3)</text>
+          <rect x="120" y="95" width="90" height="24" rx="3" fill="#9CC7A0"/>
+          <text x="165" y="111" font-size="8.2" fill="#123A20" text-anchor="middle" font-weight="700">Block T_(p=5)</text>
+          <text x="232" y="111" font-size="10" fill="#525E6E" text-anchor="middle">⊕ … ⊕</text>
+          <rect x="256" y="95" width="94" height="24" rx="3" fill="#85ABD4"/>
+          <text x="303" y="111" font-size="8.2" fill="#14283D" text-anchor="middle" font-weight="700">Block T_(p=59)</text>
+        </svg>
+      </div>
+
+      <div class="subhead">소수 채널 소거에 따른 정확도 하락폭 (%p)</div>
+      <table>
+        <tr><th>입력 범위</th><th>과제 약수 소수 제거 시</th><th>무관한 소수 제거 시</th></tr>
+        <tr><td>[0, 100)</td><td><b>−75.1%p</b></td><td>−1.8%p</td></tr>
+        <tr><td>[0, 1000)</td><td><b>−88.0%p</b></td><td>−0.7%p</td></tr>
+        <tr><td>[0, 4000)</td><td><b>−88.3%p</b></td><td>−0.6%p</td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>핵심 결과</b>: 과제 약수 채널을 제거할 때만 정확도가 <b>0.60~0.92</b> 급락하고 무관한 채널은 노이즈 수준에 머물러, 이론적 분해 구조와 실제 구현 거동이 일치함을 보였습니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">07 | PFE: Prime Fourier Embeddings (기여도 50%, Python, PyTorch, LaTeX)</div>
+  <div class="page-num">6 / 9</div>
+</div>
+
+<!-- ============ SLIDE 7 : PROJECT 08 - KOLON-BO ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">08 — KOLON-BO: 복합 제약 신소재 실험 최적설계 AI (기여도 40%, 전사 도입 · 특허)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 08 | 기여도 40% (3인 공동연구, AutoML 단독 구현 및 GP 모듈 정합 · 2025.03–11)</span>
+        <div class="project-title">KOLON-BO — 복합 제약 다목적 베이지안 최적화</div>
+        <div class="project-sub">연속형 GP(동료)와 이진 규격 AutoML(본인 단독)을 결합하고 DRS 균일 샘플링으로 배합 탐색 병목을 해소한 현업 배포 시스템</div>
+      </div>
+      <div class="venue-line">코오롱인더스트리 산학협력 | 특허 10-2025-0195253 | 전사 도입</div>
+    </div>
+  </div>
+
+  <div class="subhead">Two-Track 대리 모델 및 복합 제약 최적화 파이프라인</div>
+  <div class="figure-box" style="margin-bottom:3.4mm;">
+    <svg viewBox="0 0 920 112" width="100%" height="122">
+      <defs><marker id="kb1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+
+      <rect x="8" y="28" width="160" height="56" rx="4" fill="#E1EBF5" stroke="#A6BDD8" stroke-width="0.9"/>
+      <text x="88" y="48" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">복합 제약 변수 공간</text>
+      <text x="88" y="63" font-size="7.5" fill="#525E6E" text-anchor="middle">합 100% 심플렉스, 비용,</text>
+      <text x="88" y="75" font-size="7.5" fill="#215482" text-anchor="middle" font-weight="700">원료 수 및 5% 계량 제약</text>
+
+      <line x1="168" y1="45" x2="206" y2="26" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+      <line x1="168" y1="67" x2="206" y2="86" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="208" y="6" width="196" height="44" rx="4" fill="#215482"/>
+      <text x="306" y="24" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">Gaussian Process (동료 구현)</text>
+      <text x="306" y="39" font-size="7.5" fill="#E1EBF5" text-anchor="middle">연속형 물성 평균·불확실성 예측</text>
+
+      <rect x="208" y="62" width="196" height="44" rx="4" fill="#3772A8"/>
+      <text x="306" y="80" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">AutoML 분류기 (단독 구현)</text>
+      <text x="306" y="95" font-size="7.5" fill="#F2D06B" text-anchor="middle" font-weight="700">CatBoost + Extra Trees 합격 확률</text>
+
+      <line x1="404" y1="28" x2="442" y2="50" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+      <line x1="404" y1="84" x2="442" y2="62" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="444" y="14" width="248" height="84" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="1"/>
+      <text x="568" y="34" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">목표 구간 유효 배합 최적화기</text>
+      <text x="568" y="51" font-size="7.6" fill="#4D3600" text-anchor="middle">1. DRS 균일 샘플링 (탐색 속도 병목 해소)</text>
+      <text x="568" y="66" font-size="7.6" fill="#4D3600" text-anchor="middle">2. qEHVI 초부피 기반 벡터 구간 획득함수</text>
+      <text x="568" y="82" font-size="7.6" fill="#215482" text-anchor="middle" font-weight="700">3. 양방향 구간 제약 (L_k ≤ μ_k ≤ U_k)</text>
+
+      <line x1="692" y1="56" x2="724" y2="56" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="726" y="14" width="186" height="84" rx="4" fill="#14283D"/>
+      <text x="819" y="36" font-size="9" fill="#F2D06B" text-anchor="middle" font-weight="700">현업 배포 및 확장</text>
+      <text x="819" y="54" font-size="7.8" fill="#fff" text-anchor="middle">• Docker 모듈 패키징</text>
+      <text x="819" y="69" font-size="7.8" fill="#DCE7F3" text-anchor="middle">• 코오롱 전사 현업 도입</text>
+      <text x="819" y="84" font-size="7.8" fill="#F2D06B" text-anchor="middle">• 후속: BO+LLM 자율 실험</text>
+    </svg>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:1;">
+      <div class="subhead">본인 기여 범위 및 문제 해결</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>이진 규격 AutoML 단독 구현</b>: Pass/Fail 이진 품질 판정을 확률적으로 예측하는 CatBoost·Extra Trees 앙상블 분류 모듈을 단독 설계하고, 동료의 GP 모듈과 결합해 전체 베이지안 최적화 파이프라인으로 정합했습니다.</li>
+          <li><b>다양한 유효 후보 도출</b>: 단일 최적점이 아니라 목표 물성 구간($L_k \le f_k(x) \le U_k$)을 만족하는 다양한 유효 배합을 찾도록 구간 제약과 DRS 샘플링을 결합했습니다.</li>
+          <li><b>3,570회 벤치마크 검증</b>: MatFormBench·Olympus 기준 기존 적중률 지표의 쏠림 한계를 규명하고 다중 시나리오 검증을 수행했습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1;">
+      <div class="subhead">벤치마크 검증 결과 (MatFormBench · Olympus 3,570회)</div>
+      <table>
+        <tr><th>평가 항목</th><th>기존 기준</th><th>제안 방식</th></tr>
+        <tr><td><b>고유 유효 배합 확보율 (최강 기준)</b></td><td>1.0×</td><td><b>1.3× – 2.2× 우위</b></td></tr>
+        <tr><td><b>Tolerance-Ball 계열 대비</b></td><td>1.0×</td><td><b>3.7× – 7.2× 우위</b></td></tr>
+        <tr><td><b>적중 대비 고유 배합 변환율</b></td><td>2% – 33%</td><td><b>34% – 93%</b></td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>핵심 성과</b>: Docker 기반 모듈형 파이프라인으로 패키징해 <b>코오롱인더스트리 전사 현업 도입</b> 및 <b>국내 특허 출원(10-2025-0195253, 공동발명자)</b>을 완료했습니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">08 | KOLON-BO (기여도 40%, Python, BoTorch, CatBoost, Extra Trees, Docker)</div>
+  <div class="page-num">7 / 9</div>
+</div>
+
+<!-- ============ SLIDE 8 : PROJECT 09 - OPC & FM-RECOVERY ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">09 — OPC: 데이터 삭제(Machine Unlearning) 내부 특징 검증 연구 (기여도 25%, ICCV 2025 W 3저자 · 특허 2건)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 09 | 기여도 25% (3저자, 1저자 이론·메소드 기반 대규모 검증 실험 수행 · 2025.01–10)</span>
+        <div class="project-title">One-Point Contraction (OPC) &amp; 내부 특징 복원 검증</div>
+        <div class="project-sub">겉보기 출력만 바꾸는 표면적 망각 한계를 내부 은닉층 특징 역매핑으로 정량 검증하고 심층 망각 성능을 실증한 연구</div>
+      </div>
+      <div class="venue-line">ICCV 2025 Workshop U&amp;ME (3저자) | 특허 2건 공동발명</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.98;">
+      <div class="subhead">검증 수식 및 심층 망각 목적함수</div>
+      <div class="figure-box small" style="margin-bottom:2.8mm;">
+        <b>1. 내부 특징 선형 역매핑 평가 (특허 2건 공동발명)</b>
+        <div style="text-align:center; margin:1.2mm 0; font-size:9pt; color:var(--navy);">
+          $$W^* = \arg\min_W \sum_{x \in \mathcal{D}_{\text{val}}} \left\| f_0(x) - W f_{\text{un}}(x) \right\|_2^2$$
+        </div>
+        언러닝 모델의 은닉층 특징을 최소제곱법으로 사전학습 공간에 역매핑해 잔존 정보량과 복원 공격 방어력을 정량 측정합니다.
+      </div>
+
+      <div class="figure-box small" style="margin-bottom:2.8mm;">
+        <b>2. One-Point Contraction (OPC) 손실</b>
+        <div style="text-align:center; margin:1.2mm 0; font-size:9pt; color:var(--blue);">
+          $$\mathcal{L}_{\text{OPC}} = \lambda_r \mathcal{L}_{\text{CE}}(\mathcal{D}_r) + \lambda_f \mathbb{E}_{x \sim \mathcal{D}_f} \left[ \|\mathbf{m}_\theta(x)\|_2 \right]$$
+        </div>
+        삭제 대상 데이터의 은닉 특징을 원점($\mathbf{0}$)으로 수축시켜 내부 표현 수준에서 지식을 소거합니다.
+      </div>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>본인 기여 (25%)</b>: 1저자가 정립한 이론과 메소드를 바탕으로 다양한 언러닝 기법·벤치마크 대상 <b>대규모 복원 및 재학습 검증 실험</b>을 수행했습니다.</li>
+          <li><b>특허 산출</b>: 10-2025-0092136 (2025.07 출원), 10-2026-0074883 (2026.04 출원) 국내 특허 2건 공동발명자로 참여했습니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.02;">
+      <div class="subhead">정량 검증 — 망각 및 복원 방어 성능 (CIFAR-10)</div>
+      <table style="margin-bottom:3mm;">
+        <tr><th>Method</th><th>삭제 직후 $\mathcal{D}_f$ (↓)</th><th>역매핑 복원 $\mathcal{D}_f$ (↓)</th><th>재학습 복원 $\mathcal{D}_f$ (↓)</th></tr>
+        <tr><td>Pretrained</td><td>99.4%</td><td>99.4%</td><td>99.4%</td></tr>
+        <tr><td>Retrain (이상적 기준)</td><td>0.0%</td><td>70.3%</td><td>62.0%</td></tr>
+        <tr><td>기존 언러닝 14종 평균</td><td>0.0%</td><td>92.1%</td><td>88.5%</td></tr>
+        <tr><td>DELETE (CVPR '25)</td><td>0.0%</td><td>99.4%</td><td>99.5%</td></tr>
+        <tr style="background:#E1EBF5;"><td><b>OPC (검증 대상)</b></td><td><b>0.0%</b></td><td><b>45.0%</b></td><td><b>36.4%</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>표면적 망각 한계 규명</b>: 출력 지표상 0%를 기록한 기존 기법들도 내부 은닉층 역매핑에서 90% 이상 복원되었으나, OPC는 역추적 <b>45.0%</b>·재학습 <b>36.4%</b>로 실질적 삭제를 확인했습니다.</li>
+          <li><b>무작위 10% 삭제 및 생성모델 확장</b>: 무작위 삭제에서 삭제 정확도를 <b>8.27%</b>로 낮추며 유지 정확도(<b>99.99%</b>)를 지켰고, DDPM에서도 특정 클래스를 <b>99.98%</b> 삭제함을 검증했습니다.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag-accent">ICCV 2025 W (3저자)</span><span class="tag-accent">특허 2건 공동발명</span><span class="tag">PyTorch · Scikit-learn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">09 | OPC: 데이터 삭제 검증 연구 (기여도 25%, Python, PyTorch, Scikit-learn)</div>
+  <div class="page-num">8 / 9</div>
+</div>
+
+<!-- ============ SLIDE 9 : EXPERIENCE & 2023 AI GRAND CHALLENGE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">배 수 현 | Portfolio</span>
+    <span class="doc-label">10–12 — 연구·실무 경력 (고려대 연구원 · SK매직 인턴) 및 2023 AI Grand Challenge</span>
+  </div>
+
+  <div class="project-header" style="margin-bottom:3.4mm;">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">EXPERIENCE &amp; DATA PIPELINE | 연구 연속성 · 제로베이스 실무 · 자동 QA 데이터 추출</span>
+        <div class="project-title" style="font-size:15pt;">연구실·산업 현장 실무 경험 및 대규모 QA 데이터 파이프라인</div>
+      </div>
+      <div class="venue-line">고려대 연구원 · SK매직 인턴 · 2023 AI Grand Challenge 7위</div>
+    </div>
+  </div>
+
+  <div class="cols3" style="flex:1;">
+    <!-- Card 1: Korea Univ Researcher -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">경력 1 | 고려대 산학협력단</span>
+          <span class="tiny muted"><b>2026.04 – 현재</b></span>
+        </div>
+        <div style="font-size:10.4pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">연구원 (수리인공지능연구실 상근)</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>자율 실험 에이전트</b>: 코오롱 화학 조성 데이터에서 LLM이 목표 조건을 제어하고 BO 엔진이 다음 실험을 제안해 시뮬레이터 검증을 반복하는 폐루프 에이전트를 구축하고 있습니다.</li>
+          <li><b>수리적 구조 내재 AI</b>: LLM이 Adele Embedding을 직접 활용할 수 있도록 아키텍처 결합 연구를 수행 중입니다.</li>
+          <li><b>연구 자동화 인프라</b>: OpenResearch 3자 거버넌스 파이프라인을 연구 자동화 인프라로 운용하고 있습니다.</li>
+        </ul>
+        <div class="tagrow"><span class="tag">AI for Science</span><span class="tag">BO + LLM</span></div>
+      </div>
+    </div>
+
+    <!-- Card 2: SK Magic Intern -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">경력 2 | SK매직 (현 SK인텔릭스)</span>
+          <span class="tiny muted"><b>2024.07 – 2025.02</b></span>
+        </div>
+        <div style="font-size:10.4pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">Data Scientist, 매니저 (인턴)</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>제로베이스 지표 수립</b>: 자율주행 공기청정기 TF 초기 멤버로 연세대·서경대 연구소 산학협력을 주도하며 미국 <b>EPA 기준 응용 실내 위해도 척도</b>를 정의했습니다.</li>
+          <li><b>IDW 공간 보간</b>: 제한된 센서 데이터로 실내 공기질을 추정하는 보조 센서 최적 배치 및 이동 경로 추천 알고리즘을 개발했습니다.</li>
+          <li><b>하드웨어 조율 · 인계</b>: 센서 30분 지연 스펙을 시간 가중치 보간 시나리오로 문서화하고, 재사용 가능한 <b>Python 라이브러리로 패키징해 앱팀에 인계</b>했습니다.</li>
+        </ul>
+        <div class="tagrow"><span class="tag">Python 패키지 인계</span><span class="tag">산학협력 주도</span></div>
+      </div>
+    </div>
+
+    <!-- Card 3: 2023 AI Grand Challenge -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">PROJECT 10 | 기여도 약 8% (1/12)</span>
+          <span class="tiny muted"><b>2023.09 – 2023.11</b></span>
+        </div>
+        <div style="font-size:10.4pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">2023 AI Grand Challenge (최종 7위)</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>JSON 구조화 데이터 자동 생성</b>: 4개 모듈 중 QA 데이터 합성·파인튜닝 모듈(3인)에 참여해, 비정형 정책 보고서에서 GPT-3.5 Few-shot 및 JSON 강제 출력·RegEx 필터링으로 <b>다중 정답 QA 3,000건 이상을 2일 만에 추출</b>했습니다.</li>
+          <li><b>망각 방지 파인튜닝</b>: KorQuAD와 합성 데이터를 결합할 때 Weighted Sampling 기반 Continual Learning으로 Electra를 학습해 <b>팀 종합 7위</b>를 달성했습니다.</li>
+        </ul>
+        <div class="tagrow"><span class="tag">GPT-3.5 API</span><span class="tag">JSON · RegEx</span><span class="tag">Electra</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:3mm; display:flex; justify-content:space-between; align-items:center;">
+    <span><b>연락처</b>: 배수현 (고려대 수학과 석사, GPA 4.19/4.5) &nbsp;|&nbsp; baeshstar@gmail.com &nbsp;|&nbsp; 010-3357-4231</span>
+    <span><b>GitHub</b>: github.com/Ricepunchb &nbsp;|&nbsp; <b>Google Scholar</b>: Suhyun Bae</span>
+  </div>
+
+  <div class="slide-foot">10–12 | 고려대 산학협력단 연구원 · SK매직 Data Scientist 인턴 · 2023 AI Grand Challenge</div>
+  <div class="page-num">9 / 9</div>
+</div>
+
+</div><!-- /#viewer -->
+
+<script>
+(function(){
+  var viewer = document.getElementById('viewer');
+  var label = document.getElementById('zoomLabel');
+  var buttons = document.querySelectorAll('#toolbar button[data-mode]');
+  var PAGE_W = 338.67 / 25.4 * 96;
+  var PAGE_H = 190.5 / 25.4 * 96;
+  var mode = 'page';
+
+  function apply(){
+    var vw = document.documentElement.clientWidth;
+    var vh = window.innerHeight - 44 - 24;
+    var s = 1;
+    if (mode === 'width') s = (vw - 48) / PAGE_W;
+    else if (mode === 'page') s = Math.min((vw - 48) / PAGE_W, vh / PAGE_H);
+    s = Math.max(0.35, Math.min(s, 2.2));
+    viewer.style.zoom = s;
+    label.textContent = Math.round(s * 100) + '%';
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-mode');
+      buttons.forEach(function(x){ x.classList.toggle('active', x === b); });
+      apply();
+    });
+  });
+  window.addEventListener('resize', apply);
+  apply();
+})();
+</script>
+
+</body>
+</html>
