@@ -1,0 +1,241 @@
+%-------------------------
+% ATS-Friendly English CV (General Research & Engineering Tone — Improved Readability)
+% Template: Single-column, standard pdflatex / xelatex compatible
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\input{glyphtounicode}
+
+% Clean sans-serif font
+\usepackage[sfdefault]{roboto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Comfortable margins and line spacing for reviewer readability
+\addtolength{\oddsidemargin}{-0.35in}
+\addtolength{\evensidemargin}{-0.35in}
+\addtolength{\textwidth}{0.7in}
+\addtolength{\topmargin}{-.4in}
+\addtolength{\textheight}{0.85in}
+\setstretch{1.16}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\scshape\color[HTML]{14283D}\raggedright}{}{0em}{}[\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+
+% Ensure PDF is machine readable for ATS
+\pdfgentounicode=1
+
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}\item
+  \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\normalsize#1} & \small#2 \\
+    \textit{\small\color[HTML]{4A5568}#3} & \textit{\small\color[HTML]{4A5568}#4} \\
+  \end{tabular*}\vspace{1pt}
+}
+\newcommand{\resumePubItem}[4]{
+  \vspace{2pt}\item
+  \begin{tabular*}{0.98\textwidth}[t]{p{0.84\textwidth}@{\extracolsep{\fill}}r}
+    \textbf{\small#1} & \small#2 \\
+    \multicolumn{2}{p{0.98\textwidth}}{\small\color[HTML]{333B45}#3 \ $|$ \ #4} \\
+  \end{tabular*}\vspace{1pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingList}{\begin{itemize}[leftmargin=0.12in, label={}, itemsep=6pt, topsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemList}{\begin{itemize}[leftmargin=0.18in, itemsep=2.8pt, topsep=2.5pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+%------------------------------------------------------------------------------
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+  {\Huge\bfseries\color[HTML]{14283D} Suhyun Bae} \\ \vspace{5pt}
+  \small +82-10-3357-4231 \ $|$ \
+  \href{mailto:baeshstar@gmail.com}{baeshstar@gmail.com} \ $|$ \
+  \href{https://scholar.google.com/citations?user=WX1-6eUAAAAJ&hl=en}{Google Scholar} \ $|$ \
+  \href{https://github.com/Ricepunchb}{github.com/Ricepunchb} \ $|$ \
+  \href{https://linkedin.com/in/suhyun-bae-869043286}{LinkedIn}
+\end{center}
+\vspace{3pt}
+
+%---------- PROFILE ----------
+\section{Profile}
+\small{
+Researcher and engineer working at the intersection of mathematical modeling, AI representation learning, and applied optimization. Hold an M.S. in Mathematics (Mathematical Data Science, GPA 4.19/4.50) from Korea University, with first-author and co-first-author papers at NeurIPS 2025 and ICML 2026 workshops applying algebraic number theory and harmonic analysis to neural representations. Beyond theory, I have built and deployed enterprise constrained Bayesian optimization software (patented), a multi-broker trading and backtesting platform with local GPU SLM serving (40.9k LOC, 279 passing tests), and distributed multi-GPU research automation infrastructure.
+}
+
+%---------- EDUCATION ----------
+\section{Education}
+\resumeSubHeadingList
+  \resumeSubheading
+      {Korea University, Graduate School}{Mar 2024 -- Feb 2026}
+      {M.S. in Mathematics (Mathematical Data Science) \ $|$ \ GPA: 4.19 / 4.50}{Seoul, South Korea}
+      \resumeItemList
+          \resumeItem{\textbf{Advisor}: Prof. Donghun Lee \ $|$ \ \textbf{Capstone}: \textit{Numbers Already Carry Their Own Embeddings}}
+          \resumeItem{\textbf{Coursework}: Mathematics for Deep Learning, Mathematics for Reinforcement Learning, Mathematics for AI, Applied Mathematics}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {Korea University, College of Science}{Mar 2018 -- Feb 2024}
+      {B.S. in Mathematics \ $|$ \ GPA: 3.50 / 4.50}{Seoul, South Korea}
+      \resumeItemList
+          \resumeItem{\textbf{Core Coursework}: Linear Algebra, Real Analysis, Abstract Algebra, Topology, Applied Number Theory, Mathematical Methods for AI, Calculus}
+      \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%---------- SELECTED RESEARCH & PROJECTS ----------
+\section{Research \& Projects}
+\resumeSubHeadingList
+
+  \resumeSubheading
+      {Adelic \& Prime Fourier Numerical Embeddings (AOE / PFE)}{Jul 2025 -- Present}
+      {Korea University Mathematical AI Lab \ $|$ \ First Author / Co-First Author}{PyTorch, Representation Theory}
+      \resumeItemList
+          \resumeItem{\textbf{AOE (NeurIPS 2025 Workshop, 1st Author)}: Replaced learnable \texttt{nn.Embedding} tables in a 6-layer Transformer with deterministic Adele Ring ($\mathbb{R} \times \prod'_p \mathbb{Q}_p$) tensors and 2D positional encoding, raising macro accuracy across 6 Algebraic Combinatorics tasks (13 settings) from \textbf{66.9\% to 91.1\%} (Weaving 100\%) with zero embedding parameters.}
+          \resumeItem{\textbf{PFE (ICML 2026 Workshop, Co-1st Author)}: Mapped integers to prime-indexed unit-circle rotations and proved via \textbf{Schur's Lemma} that equivariant linear layers decompose into independent block-diagonal prime blocks ($T = \bigoplus_{p,d} T_{p,d}$). Ablating divisor primes on $(a+b)\bmod N$ cut accuracy by \textbf{60--92\%p} while non-divisor primes stayed within noise.}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {Finance Jarvis: Multi-Broker Trading, Backtesting \& Local SLM Platform}{Sep 2026 -- Present}
+      {Lead Architect (40.9k LOC, 279 Tests, 5 Daemons, 2+ Months Live: 2,006 Cycles / 10,061 Snapshots)}{Python, asyncio, FastAPI, PyTorch}
+      \resumeItemList
+          \resumeItem{Built a stateful trading and research engine across KIS (KR) and Meritz (US) with \textbf{shared live/backtest code (SSOT)}, combining KR order-flow/regime signals and a US 3-sleeve portfolio (Core 65\%, NAV-guarded Income 30\%, SGOV shield) guarded by an \texttt{order\_intents} state machine (\texttt{UNKNOWN} halt) and deterministic rebalance caps.}
+          \resumeItem{Verified strategies with \textbf{look-ahead-free and survivorship-bias-free} backtests (realistic tax/fee/slippage, integer shares, causal listing): KR 6M \textbf{+33.46\%} (\textbf{Sharpe 2.03}, stops $-71.4\%$ via regime/cooldown/ATR fixes; 1Y +101.14\%, Sharpe 1.96) and US 3Y post-tax \textbf{+116.89\%} (\textbf{Sharpe 1.63}, IS +68.1\% / OOS +29.6\%; equal-blend concentration check \textbf{Sharpe 1.60}).}
+          \resumeItem{Ran 40-case A/B benchmarks on a local \textbf{RTX 3090 GPU} and promoted \texttt{laya-router} (local SLM) into a 3-tier routing stack with a central 1-writer/N-reader \texttt{intel-master} daemon, offloading \textbf{76.9\%} of 3,200 live inferences at \$0 (22.5--51.3ms) and cutting weekly API spend to \textbf{\$0.22--\$0.96}.}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {KOLON-BO: Constrained Multi-Objective Bayesian Optimization}{Mar 2025 -- Nov 2025}
+      {Kolon Industries R\&D Collaboration (3-Person Team \ $|$ \ Patent \& Enterprise Deployment)}{BoTorch, CatBoost, Docker}
+      \resumeItemList
+          \resumeItem{Solo-designed the binary Pass/Fail \textbf{AutoML ensemble classifier} (CatBoost + Extra Trees) paired with Gaussian Process surrogates for continuous material properties.}
+          \resumeItem{Replaced slow rejection sampling under sum-to-100\% simplex, cost, and 5\% step constraints with uniform \textbf{Dirichlet-Rescale (DRS)} sampling, qEHVI range acquisition, and dual-window posterior constraints. Across \textbf{3,570 benchmark runs}, recovered \textbf{1.3--2.2$\times$} more distinct valid designs than the strongest external baseline; packaged in Docker for enterprise deployment.}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {PFVL (Lean4 Verifier Agent) \& Openresearch Automation Loop}{May 2025 -- Present}
+      {Korea University Mathematical AI Lab \ $|$ \ Preprint \& Solo Infrastructure}{Python, Lean4, SSH, tmux}
+      \resumeItemList
+          \resumeItem{\textbf{PFVL}: Built a pure-Python state machine connecting LLMs to Lean4 (v4.20.0) for 3-step \texttt{stderr}-guided self-correction, raising ProofNet accuracy by \textbf{1.9$\times$} (4.58\% $\rightarrow$ 8.63\%) and finding valid proofs finish \textbf{57\%} faster than invalid attempts.}
+          \resumeItem{\textbf{Openresearch}: Built a 3-party (PI--Builder--Red Team Auditor) research loop across 3 GPU nodes with SSH/\texttt{tmux} 24h persistence, Git state snapshotting, 2-stage citation checks, and a cryptographic \textbf{Approval Hash GPU gate} (0 unauthorized runs).}
+      \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\resumeSubHeadingList
+  \resumeSubheading
+      {Korea University Research \& Business Foundation}{Apr 2026 -- Present}
+      {Researcher, Center for Sustainable Resources and Environment (Mathematical AI Lab)}{Seoul, South Korea}
+      \resumeItemList
+          \resumeItem{Developing a closed-loop BO+LLM autonomous experimental agent on chemical formulation data and studying neural architectures that natively use adelic numerical representations.}
+          \resumeItem{Managing Docker-isolated training and automated hypothesis loops across a local \textbf{multi-GPU cluster (3$\times$A100 40GB, 5$\times$A6000 48GB)} via SSH/\texttt{tmux} and the Openresearch pipeline.}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {SK Magic (now SK Intellix)}{Jul 2024 -- Feb 2025}
+      {Data Scientist Intern, Autonomous Air Purifier Task Force}{Seoul, South Korea}
+      \resumeItemList
+          \resumeItem{Defined an EPA-based indoor health risk index from scratch with Yonsei and Seokyeong University labs where no clean dataset or evaluation metric existed.}
+          \resumeItem{Built an Inverse Distance Weighting (IDW) spatial interpolation and sensor-placement algorithm, packaged it as a reusable Python library for the mobile app team, and led technical partner meetings (Garmin Korea).}
+      \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%---------- PUBLICATIONS ----------
+\section{Publications}
+\resumeSubHeadingList
+  \resumePubItem
+      {POKE: Probe Offline, Keep Efficiently for Vision-Language-Action Models}{Nov 2026}
+      {Jaehyuk Lee, Yeajin Lee, \textbf{Suhyun Bae}, Donghun Lee}{\textit{arXiv:2611.21033} (\textbf{3rd Author}) --- Single-probe Jacobian sensitivity, lock-in bias proof, 93.75\% pruning at 1.85$\times$ speedup}
+
+  \resumePubItem
+      {Prime Fourier Embeddings: A Principled Basis for Modular Arithmetic}{Jun 2026}
+      {\textbf{Suhyun Bae*}, Hyunsang Hwang*, Donghun Lee}{\textit{ICML 2026 Workshop AI4MATH} (\textbf{Accepted / Co-First Author})}
+
+  \resumePubItem
+      {Numbers Already Carry Their Own Embeddings}{Oct 2025}
+      {\textbf{Suhyun Bae}, Donghun Lee}{\textit{NeurIPS 2025 Workshop MATH-AI} (\textbf{Accepted / First Author})}
+
+  \resumePubItem
+      {OPC: One-Point-Contraction Unlearning Toward Deep Feature Forgetting}{Jul 2025}
+      {Jaeheun Jung, Bosung Jung, \textbf{Suhyun Bae}, Donghun Lee}{\textit{ICCV 2025 Workshop U\&ME} (\textbf{Accepted / 3rd Author}) --- 4s OLS feature audit \& Schur-concavity deep forgetting proof}
+
+  \resumePubItem
+      {Exploring Hallucination Types in Question-Answering Generation and Limitation of Text Metrics}{Jun 2024}
+      {\textbf{Suhyun Bae}, Donghun Lee}{\textit{Proceedings of KCC 2024}, pp. 450--452 (\textbf{Published / First Author})}
+\resumeSubHeadingListEnd
+
+%---------- CONFERENCE PRESENTATIONS ----------
+\section{Conference Presentations}
+\resumeSubHeadingList
+  \resumeItem{\textbf{ICML 2026 Workshop AI4MATH} (Jul 2026, Seoul) --- \textit{Prime Fourier Embeddings: A Principled Basis for Modular Arithmetic} (Poster)}
+  \resumeItem{\textbf{NeurIPS 2025 Workshop MATH-AI} (Dec 2025, San Diego, USA) --- \textit{Numbers Already Carry Their Own Embeddings} (Poster)}
+  \resumeItem{\textbf{Korea Computer Congress KCC 2024} (Jun 2024, Jeju) --- \textit{Exploring Hallucination Types in QA Generation and Limitation of Text Metrics} (Poster)}
+\resumeSubHeadingListEnd
+
+%---------- PATENTS ----------
+\section{Patents (Co-Inventor, KIPO Filed)}
+\resumeSubHeadingList
+  \resumeItem{\textbf{10-2026-0074883} (Apr 2026) --- \textit{Electronic Device and Method for Evaluating Unlearned Neural Networks via Feature Recovery}}
+  \resumeItem{\textbf{10-2025-0195253} (Dec 2025) --- \textit{System and Method for Searching Variable Combinations} (Enterprise-deployed at Kolon Industries)}
+  \resumeItem{\textbf{10-2025-0092136} (Jul 2025) --- \textit{Apparatus and Method for Recovery-Based Evaluation of Unlearned Neural Networks}}
+\resumeSubHeadingListEnd
+
+%---------- HONORS & TEACHING ----------
+\section{Honors, Competitions \& Teaching}
+\resumeSubHeadingList
+  \resumeItem{\textbf{2025 SCPC AI Challenge --- Finalist (Top 9\%, 23rd)}, Samsung Research (Aug 2025) --- Built a 2.74B two-stage VLM (KOSMOS-2 + Flan-T5) with 4-bit QLoRA, Flash Attention v2, and \texttt{torch.compile} (75\% VRAM reduction, 1.2$\times$ speedup).}
+  \resumeItem{\textbf{2023 AI Grand Challenge --- 7th Place Overall}, MSIT / KETI (Nov 2023) --- Automated 3,000+ multi-answer QA pairs in 2 days and trained Electra with weighted-sampling continual learning.}
+  \resumeItem{\textbf{Teaching \& Research Assistantships}, Korea University (2024--2025) --- Graduate Research Assistant (Dept. of Mathematics, Fall 2025); Head TA (Spring 2025) and TA (Spring 2024) for \textit{Foundations of SW Programming}.}
+  \resumeItem{\textbf{LG Aimers 8th Cohort}, LG AI Research (Jan--Feb 2026) --- Completed LLM compression track (pruning/quantization) and EXAONE4-1.2B hackathon.}
+\resumeSubHeadingListEnd
+
+%---------- TECHNICAL SKILLS ----------
+\section{Technical Skills \& Languages}
+\resumeSubHeadingList
+  \resumeItem{\textbf{Programming}: Python (Proficient), \LaTeX, Lean4, SQL (SQLite), Bash}
+  \resumeItem{\textbf{Research \& ML}: PyTorch, BoTorch, NumPy, Pandas, SciPy, Scikit-learn, CatBoost, Hugging Face (Transformers, PEFT)}
+  \resumeItem{\textbf{GPU \& Systems}: \textbf{CUDA, Flash Attention v2, \texttt{torch.compile}, QLoRA, Local SLM Serving (RTX 3090), Multi-GPU Cluster (A100/A6000, SSH/\texttt{tmux})}, Docker, FastAPI, asyncio, WebSockets, pytest}
+  \resumeItem{\textbf{Languages}: Korean (Native), English (Proficient --- OPIc IH, Oct 2025; technical writing and international conference presentations)}
+\resumeSubHeadingListEnd
+
+%---------- REFERENCES ----------
+\section{References}
+\vspace{3pt}
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+  \textbf{Donghun Lee} & \textbf{Jaehyeok Lee} \\
+  Associate Professor, Dept. of Mathematics (Advisor) & Ph.D. Candidate, Mathematical AI Lab \\
+  Korea University & Korea University \\
+  Email: \href{mailto:holy@korea.ac.kr}{holy@korea.ac.kr} & Email: \href{mailto:jaehyeokbear@korea.ac.kr}{jaehyeokbear@korea.ac.kr} \\
+\end{tabularx}
+
+\end{document}

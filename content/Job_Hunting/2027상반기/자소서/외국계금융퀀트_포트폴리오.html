@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suhyun Bae — Research &amp; Engineering Portfolio (16:9)</title>
+<!-- KaTeX for LaTeX Math Rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+:root{
+  --navy:#14283D;
+  --blue:#215482;
+  --blue-mid:#3772A8;
+  --blue-light:#E1EBF5;
+  --blue-pale:#F5F8FC;
+  --accent:#B8860B;
+  --accent-light:#FBF7EC;
+  --gray:#1F242B;
+  --gray-sub:#525E6E;
+  --line:#D6E0EC;
+  --red:#A62626;
+  --green:#1F6B3B;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ width:338.67mm; }
+body{
+  font-family:'Inter','Pretendard','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  color:var(--gray);
+  font-size:9.8pt;
+  line-height:1.56;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+@page{ size:338.67mm 190.5mm; margin:0; }
+
+/* Standard 16:9 Widescreen (338.67mm x 190.5mm) */
+.page{
+  width:338.67mm;
+  height:190.5mm;
+  position:relative;
+  padding:10mm 15mm 9.5mm 15mm;
+  page-break-after:always;
+  break-after:page;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+}
+.page:last-child{ page-break-after:auto; break-after:auto; }
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:8pt;
+  color:var(--blue);
+  border-bottom:1px solid var(--line);
+  padding-bottom:2.4mm;
+  margin-bottom:3.4mm;
+  flex-shrink:0;
+}
+.topbar .tag-top{
+  font-weight:700;
+  color:#fff;
+  background:var(--navy);
+  padding:1.1mm 3mm;
+  border-radius:1.6mm;
+  font-size:7.6pt;
+  letter-spacing:.03em;
+}
+.topbar .doc-label{ color:var(--gray-sub); font-weight:600; }
+
+.page-num{
+  position:absolute;
+  bottom:4.5mm; right:15mm;
+  font-size:8pt;
+  font-weight:600;
+  color:var(--gray-sub);
+}
+.slide-foot{
+  position:absolute;
+  bottom:4.5mm; left:15mm;
+  font-size:7.4pt;
+  color:#8490A0;
+}
+
+h1,h2,h3{ color:var(--navy); font-weight:700; }
+
+.section-title{
+  font-size:11pt;
+  color:var(--navy);
+  font-weight:700;
+  margin-bottom:2.6mm;
+  display:flex;
+  align-items:baseline;
+  gap:2.2mm;
+}
+.section-title .en{
+  font-size:8pt; font-weight:600; color:var(--blue-mid); letter-spacing:.04em; text-transform:uppercase;
+}
+.section-title::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+  margin-left:2mm;
+}
+
+.subhead{
+  font-size:9.3pt; font-weight:700; color:var(--navy);
+  margin:0 0 1.8mm 0;
+}
+
+.muted{ color:var(--gray-sub); }
+.small{ font-size:8.5pt; line-height:1.54; }
+.tiny{ font-size:7.9pt; line-height:1.46; }
+
+ul.bullets{ list-style:none; padding-left:0; }
+ul.bullets li{
+  position:relative;
+  padding-left:3.6mm;
+  margin-bottom:2mm;
+}
+ul.bullets li:last-child{ margin-bottom:0; }
+ul.bullets li::before{
+  content:"";
+  position:absolute; left:0; top:0.6em;
+  width:1.4mm; height:1.4mm;
+  background:var(--blue-mid);
+  border-radius:50%;
+}
+
+.tagrow{ display:flex; flex-wrap:wrap; gap:1.6mm; margin-top:2mm; }
+.tag{
+  font-size:7.5pt;
+  color:var(--blue);
+  background:var(--blue-pale);
+  border:0.5pt solid var(--line);
+  padding:0.7mm 2.4mm;
+  border-radius:2.8mm;
+  white-space:nowrap;
+  font-weight:600;
+}
+.tag-accent{
+  font-size:7.5pt;
+  color:#6B4B00;
+  background:var(--accent-light);
+  border:0.5pt solid #E5C97B;
+  padding:0.7mm 2.4mm;
+  border-radius:2.8mm;
+  white-space:nowrap;
+  font-weight:600;
+}
+
+table{ width:100%; border-collapse:collapse; font-size:8.4pt; }
+th{
+  background:var(--navy);
+  color:#fff;
+  font-weight:600;
+  text-align:left;
+  padding:1.8mm 2.6mm;
+}
+td{
+  padding:1.7mm 2.6mm;
+  border-bottom:0.5pt solid var(--line);
+}
+tr:nth-child(even) td{ background:var(--blue-pale); }
+
+.figure-box{
+  border:0.6pt solid var(--line);
+  border-radius:2.2mm;
+  background:#fff;
+  padding:2.8mm 3.4mm;
+  break-inside:avoid;
+}
+
+.project-header{
+  break-inside:avoid;
+  margin-bottom:3.2mm;
+  flex-shrink:0;
+}
+.project-head-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:4mm;
+}
+.project-kicker{
+  display:inline-block;
+  font-size:7.2pt;
+  font-weight:700;
+  color:#fff;
+  background:var(--blue);
+  padding:0.8mm 2.5mm;
+  border-radius:1.4mm;
+  margin-bottom:1.1mm;
+  letter-spacing:.03em;
+}
+.project-title{
+  font-size:15.8pt;
+  color:var(--navy);
+  font-weight:700;
+  line-height:1.18;
+}
+.project-sub{
+  font-size:8.9pt;
+  color:var(--gray-sub);
+  margin-top:1mm;
+}
+.venue-line{
+  font-size:7.9pt;
+  color:var(--navy);
+  font-weight:600;
+  text-align:right;
+  white-space:nowrap;
+  background:var(--blue-pale);
+  border:0.5pt solid var(--line);
+  padding:1.2mm 2.8mm;
+  border-radius:1.8mm;
+}
+
+.cols2{ display:flex; gap:6mm; }
+.cols3{ display:flex; gap:5mm; }
+.col{ flex:1; min-width:0; display:flex; flex-direction:column; }
+
+.badge-circle{
+  width:7.2mm; height:7.2mm;
+  border-radius:50%;
+  border:1.1pt solid var(--blue-mid);
+  background:var(--blue-pale);
+  display:flex; align-items:center; justify-content:center;
+  font-size:7.6pt; font-weight:700; color:var(--navy);
+  flex-shrink:0;
+}
+
+.pillar-card{
+  border:0.6pt solid var(--line);
+  border-left:2.8pt solid var(--blue);
+  border-radius:2mm;
+  background:#fff;
+  padding:2.6mm 3.2mm;
+  margin-bottom:2.4mm;
+}
+.pillar-card:last-child{ margin-bottom:0; }
+
+.profile-box{
+  border:0.6pt solid var(--line);
+  border-left:2.8pt solid var(--navy);
+  border-radius:2mm;
+  background:var(--blue-pale);
+  padding:2.8mm 3.4mm;
+  margin-bottom:2.8mm;
+}
+
+.index-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.8mm 3.4mm;
+}
+.index-card{
+  display:flex;
+  align-items:flex-start;
+  gap:2.5mm;
+  padding:2.4mm 2.8mm;
+  border:0.6pt solid var(--line);
+  border-radius:2.2mm;
+  background:#fff;
+}
+.index-page{
+  font-size:7.1pt;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--blue-light);
+  padding:0.55mm 1.9mm;
+  border-radius:1.2mm;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.callout{
+  margin-top:2.4mm;
+  background:var(--blue-pale);
+  border-left:2.8pt solid var(--blue);
+  padding:2mm 3.2mm;
+  font-size:8.4pt;
+  color:var(--navy);
+  line-height:1.5;
+}
+.callout-accent{
+  margin-top:2.4mm;
+  background:var(--accent-light);
+  border-left:2.8pt solid var(--accent);
+  padding:2mm 3.2mm;
+  font-size:8.4pt;
+  color:#4D3600;
+  line-height:1.5;
+}
+
+code{
+  font-family:'Consolas','JetBrains Mono',monospace;
+  font-size:0.92em;
+  background:var(--blue-pale);
+  padding:0.15mm 1mm;
+  border-radius:0.9mm;
+  color:var(--navy);
+}
+
+/* ===== Screen viewer mode ===== */
+#toolbar{ display:none; }
+@media screen{
+  html,body{ width:auto; min-height:100%; background:#232830; }
+  #toolbar{
+    display:flex; align-items:center; gap:6px;
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    height:44px; padding:0 16px;
+    background:rgba(20,40,61,.97); color:#fff;
+    font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,.38);
+  }
+  #toolbar .title{ font-weight:700; margin-right:auto; }
+  #toolbar .zoom-label{ opacity:.85; min-width:48px; text-align:right; margin-right:8px; }
+  #toolbar button{
+    font:inherit; color:#fff; cursor:pointer;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28);
+    border-radius:6px; padding:5px 12px;
+  }
+  #toolbar button:hover{ background:rgba(255,255,255,.24); }
+  #toolbar button.active{ background:#fff; color:var(--navy); font-weight:700; }
+  #viewer{
+    display:flex; flex-direction:column; align-items:center;
+    gap:8mm; padding:44px 0 0 0;
+  }
+  #viewer::before,#viewer::after{ content:""; display:block; height:5mm; flex-shrink:0; }
+  #viewer .page{
+    flex-shrink:0; background:#fff;
+    box-shadow:0 6px 28px rgba(0,0,0,.48);
+  }
+}
+@media print{
+  #toolbar{ display:none !important; }
+  html,body{
+    width:338.67mm;
+    background:#fff;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  #viewer{ display:block; zoom:1 !important; padding:0; }
+  #viewer::before,#viewer::after{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <span class="title">Suhyun Bae — Research &amp; Engineering Portfolio (16:9)</span>
+  <span class="zoom-label" id="zoomLabel"></span>
+  <button type="button" data-mode="page" class="active">Fit Slide</button>
+  <button type="button" data-mode="width">Fit Width</button>
+  <button type="button" data-mode="100">100%</button>
+  <button type="button" onclick="window.print()">Print / Save PDF (16:9)</button>
+</div>
+
+<div id="viewer">
+
+<!-- ============ SLIDE 1 : COVER & INDEX ============ -->
+<div class="page">
+
+  <div style="position:relative; margin:-10mm -15mm 5mm -15mm; height:32mm; overflow:hidden; flex-shrink:0;
+              background:linear-gradient(112deg,#14283D 0%,#215482 58%,#3772A8 100%);">
+    <svg width="100%" height="100%" viewBox="0 0 1280 124" preserveAspectRatio="none" style="position:absolute; top:0; left:0;">
+      <circle cx="1220" cy="18" r="130" fill="#ffffff" opacity="0.07"/>
+      <circle cx="1165" cy="40" r="80" fill="#ffffff" opacity="0.1"/>
+    </svg>
+    <div style="position:absolute; left:15mm; right:15mm; top:5.8mm; color:#fff; display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-size:8pt; letter-spacing:.16em; opacity:.88; font-weight:600;">RESEARCH &amp; ENGINEERING PORTFOLIO</div>
+        <div style="font-size:23pt; font-weight:700; margin-top:1.4mm;">Suhyun Bae &nbsp;<span style="font-size:11.5pt; font-weight:400; color:#DCE7F3;">|&nbsp; M.S. in Mathematics (Mathematical Data Science), Korea University</span></div>
+      </div>
+      <div style="font-size:8.4pt; opacity:.95; text-align:right; line-height:1.6;">
+        <div>baeshstar@gmail.com &nbsp;|&nbsp; +82&#8209;10&#8209;3357&#8209;4231</div>
+        <div>
+          <a href="https://scholar.google.com/citations?user=WX1-6eUAAAAJ&hl=en" target="_blank" style="color:#fff; text-decoration:none; border-bottom:0.5pt solid rgba(255,255,255,0.6);">Google Scholar</a> &nbsp;|&nbsp;
+          <a href="https://github.com/Ricepunchb" target="_blank" style="color:#fff; text-decoration:none; border-bottom:0.5pt solid rgba(255,255,255,0.6);">github.com/Ricepunchb</a> &nbsp;|&nbsp;
+          linkedin.com/in/suhyun&#8209;bae&#8209;869043286
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1; gap:6.5mm;">
+    <!-- Left Column: Profile & 3 Strengths -->
+    <div class="col" style="flex:0.38;">
+      <div class="section-title">Profile <span class="en">Background</span></div>
+
+      <div class="profile-box">
+        <div class="small" style="color:var(--gray); line-height:1.6;">
+          • <b>M.S. Mathematics</b>, Korea Univ. (<b>GPA 4.19 / 4.50</b>)<br/>
+          • <b>B.S. Mathematics</b>, Korea Univ. (GPA 3.50 / 4.50)<br/>
+          • <b>5 Papers</b> (NeurIPS '25 W 1st, ICML '26 W Co-1st, etc.)<br/>
+          • <b>3 Patents</b> | 2025 SCPC Top 9% | English (OPIc IH)
+        </div>
+      </div>
+
+      <div class="section-title">Core Strengths <span class="en">Focus Areas</span></div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">1. Mathematical Modeling &amp; Proofs</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          Apply algebraic number theory (Adele Ring), harmonic analysis (Schur's Lemma), and least-squares auditing to neural representation and verification problems.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">2. Optimization &amp; Production Systems</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          Built and run a multi-broker trading &amp; backtesting engine (40.9k LOC, KR Sharpe 2.03 / US 3Y 1.63) and enterprise-deployed Bayesian optimization software.
+        </div>
+      </div>
+
+      <div class="pillar-card">
+        <div style="font-size:8.8pt; font-weight:700; color:var(--navy);">3. GPU Compute &amp; Verification Infra</div>
+        <div class="tiny muted" style="margin-top:0.8mm;">
+          Run local GPU SLM serving (RTX 3090, 76.9% offload), multi-GPU clusters (A100/A6000), Flash Attention v2/QLoRA, Lean4 verifier loops, and hash-gated GPU jobs.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: 2x4 Index -->
+    <div class="col" style="flex:0.62;">
+      <div class="section-title">Contents <span class="en">Selected Work</span></div>
+
+      <div class="index-grid" style="flex:1; align-content:start;">
+        <div class="index-card">
+          <span class="badge-circle">01</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">AOE: Adelic Numerical Embeddings</div>
+              <span class="index-page">Slide 2</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>NeurIPS 2025 W (1st Author)</b><br/>
+              Real + <i>p</i>-adic deterministic tensor, ACD 13 settings <b>66.9% → 91.1%</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">02</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">PFE: Prime Fourier Embeddings</div>
+              <span class="index-page">Slide 3</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>ICML 2026 W (Co-1st Author)</b><br/>
+              Schur's Lemma block-diagonal proof, CRT ablation <b>−60%p to −92%p</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card" style="border-color:#B8860B;">
+          <span class="badge-circle">03</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">Finance Jarvis Trading &amp; Local SLM</div>
+              <span class="index-page">Slide 4</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>40.9k LOC | 279 Tests | 5 Live Daemons</b><br/>
+              KR 6M <b>Sharpe 2.03</b> · US 3Y <b>1.63</b> (IS/OOS), <b>76.9% local GPU offload</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">04</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">KOLON-BO Constrained Optimization</div>
+              <span class="index-page">Slide 5</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>Enterprise Deployed | Patent</b><br/>
+              GP + Solo AutoML, DRS sampling, 3,570 benchmarks <b>1.3–2.2×</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">05</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">OPC &amp; FM-Recovery (Linear Audit)</div>
+              <span class="index-page">Slide 6</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>ICCV 2025 W (3rd) | 2 Patents</b><br/>
+              4s OLS inverse mapping audit &amp; origin-contraction deep forgetting
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle">06</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">POKE: 1st-Order Sensitivity &amp; Bias</div>
+              <span class="index-page">Slide 7</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>arXiv:2611.21033 (3rd Author)</b><br/>
+              Single-probe Jacobian, lock-in bias (59%) proof, <b>1.85× speedup</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle" style="font-size:6.8pt;">07/08</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">PFVL (Lean4) &amp; Openresearch</div>
+              <span class="index-page">Slide 8</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>Preprint &amp; Solo Research Loop</b><br/>
+              ProofNet <b>1.9×</b> (−57% time) + 3-party governance 24h GPU loop
+            </div>
+          </div>
+        </div>
+
+        <div class="index-card">
+          <span class="badge-circle" style="font-size:6.8pt;">09–11</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:2mm;">
+              <div style="font-size:9pt; font-weight:700; color:var(--navy);">KCC '24 · SK Magic · 2025 SCPC</div>
+              <span class="index-page">Slide 9</span>
+            </div>
+            <div class="tiny muted" style="margin-top:0.8mm;">
+              <b>Metrics · Industry DS · Compression</b><br/>
+              Metric blind spots (99% miss), IDW spatial model, <b>−75% VRAM</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">Suhyun Bae | Research &amp; Engineering Portfolio</div>
+  <div class="page-num">1 / 9</div>
+</div>
+
+<!-- ============ SLIDE 2 : PROJECT 01 - AOE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">01 — Adelic Operation-preserved Embeddings (AOE)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 01 | ALGEBRAIC NUMERICAL REPRESENTATION (FIRST AUTHOR)</span>
+        <div class="project-title">Adelic Operation-preserved Embeddings (AOE)</div>
+        <div class="project-sub">Deterministic representation mapping rational numbers into real and <i>p</i>-adic components with zero learnable embedding parameters</div>
+      </div>
+      <div class="venue-line">NeurIPS 2025 Workshop MATH-AI (San Diego) | 1st Author</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.95;">
+      <div class="subhead">Adele Ring Formulation</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        Standard BPE tokenizers split numbers arbitrarily and break algebraic rules. We embed $q \in \mathbb{Q}$ simultaneously into $\mathbb{R}$ and all $p$-adic completions $\mathbb{Q}_p$ via the Adele Ring:
+        <div style="text-align:center; margin:1.8mm 0; font-size:9.6pt; color:var(--navy); font-weight:600;">
+          $$\mathbb{A}_{\mathbb{Q}} := \mathbb{R} \times {\prod_{p \in \mathbb{P}}}' (\mathbb{Q}_p, \mathbb{Z}_p)$$
+        </div>
+        <div class="tiny muted">• Example ($q=7/5$, 0 learned params): $(1.4_{\mathbb{R}},\; \dots 11011_2,\; \dots 01212_3,\; 1.2_5,\; \dots 54130_7)$</div>
+      </div>
+
+      <div class="subhead">AOE Tensor &amp; 2D Positional Encoding</div>
+      <div class="figure-box" style="flex:1; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 380 218" width="100%" height="205">
+          <rect x="4" y="24" width="44" height="28" rx="4" fill="#215482"/>
+          <text x="26" y="42" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">7/5</text>
+
+          <line x1="48" y1="38" x2="82" y2="18" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="50" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="82" stroke="#A6BDD8" stroke-width="1.3"/>
+          <line x1="48" y1="38" x2="82" y2="128" stroke="#A6BDD8" stroke-width="1.3"/>
+
+          <rect x="82" y="6" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="21" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">Real</text>
+          <rect x="140" y="6" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="21" font-size="8.4" fill="#222" text-anchor="middle">[0, 0, 0, 0, 1.4]</text>
+
+          <rect x="82" y="38" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="53" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">2-adic</text>
+          <rect x="140" y="38" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="53" font-size="8.4" fill="#222" text-anchor="middle">[1, 1, 0, 1, 1]</text>
+
+          <rect x="82" y="70" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="85" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">3-adic</text>
+          <rect x="140" y="70" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="85" font-size="8.4" fill="#222" text-anchor="middle">[0, 1, 2, 1, 2]</text>
+
+          <rect x="82" y="116" width="52" height="22" rx="10" fill="#E5C97B"/>
+          <text x="108" y="131" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">7-adic</text>
+          <rect x="140" y="116" width="118" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="199" y="131" font-size="8.4" fill="#222" text-anchor="middle">[5, 4, 1, 3, 0]</text>
+
+          <line x1="258" y1="74" x2="288" y2="74" stroke="#215482" stroke-width="1.5" marker-end="url(#aoe1)"/>
+          <defs><marker id="aoe1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+
+          <rect x="294" y="24" width="68" height="100" rx="3" fill="#215482"/>
+          <rect x="294" y="24" width="68" height="20" fill="#E1EBF5"/>
+          <rect x="294" y="44" width="68" height="20" fill="#B5CCE6"/>
+          <rect x="294" y="64" width="68" height="20" fill="#7DA4CE"/>
+          <rect x="294" y="84" width="68" height="20" fill="#467BB0"/>
+          <text x="328" y="16" font-size="9" fill="#525E6E" text-anchor="middle" font-weight="700">A(7/5)</text>
+
+          <text x="8" y="164" font-size="8.8" fill="#14283D" font-weight="700">2D Positional Encoding: PE_seq(k) ⊕ PE_row(i) ⊕ PE_col(j)</text>
+          <rect x="8" y="174" width="116" height="20" rx="3" fill="#B5CCE6"/>
+          <text x="66" y="187" font-size="7.8" fill="#14283D" text-anchor="middle" font-weight="600">Sequence pos k</text>
+          <rect x="132" y="174" width="116" height="20" rx="3" fill="#7DA4CE"/>
+          <text x="190" y="187" font-size="7.8" fill="#14283D" text-anchor="middle" font-weight="600">Prime base i</text>
+          <rect x="256" y="174" width="116" height="20" rx="3" fill="#215482"/>
+          <text x="314" y="187" font-size="7.8" fill="#fff" text-anchor="middle" font-weight="600">p-adic digit j</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.05;">
+      <div class="subhead">Controlled Setup (From-Scratch 6-Layer Transformer)</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        Replaced learnable <code>nn.Embedding</code> entirely with deterministic AOE tensors plus 2D positional encoding in a 6-layer encoder ($d=128$, 8 heads). Evaluated on all 6 Algebraic Combinatorics Dataset (ACD) classification tasks (13 settings).
+      </div>
+
+      <div class="subhead">ACD Benchmark Classification Accuracy (%)</div>
+      <table>
+        <tr><th>Task (Algebraic Combinatorics)</th><th>Setting</th><th>Baseline (nn.Embedding)</th><th>AOE (Training-Free)</th></tr>
+        <tr><td>Lattice paths</td><td>n = 12</td><td>66.50%</td><td><b>78.44%</b> (+11.94%p)</td></tr>
+        <tr><td>Weaving patterns</td><td>n = 7</td><td>51.53%</td><td><b>100.00%</b></td></tr>
+        <tr><td>Schubert polynomials</td><td>n = 6</td><td>50.00%</td><td><b>99.96%</b> (+49.96%p)</td></tr>
+        <tr><td>mHeight of permutations</td><td>n = 10</td><td>94.15%</td><td><b>99.66%</b> (+5.51%p)</td></tr>
+        <tr style="background:#E1EBF5;"><td><b>Macro Avg (6 Tasks · 13 Settings)</b></td><td><b>All</b></td><td><b>66.9%</b></td><td><b>91.1% (+24.2%p)</b></td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>Key Result</b>: Removing all learnable embedding parameters and encoding algebraic structure directly into the input lifted macro accuracy from <b>66.9% to 91.1%</b> across 13 settings.
+      </div>
+      <div class="tagrow">
+        <span class="tag-accent">NeurIPS 2025 W (1st)</span><span class="tag">Adele Ring</span><span class="tag">Training-Free</span><span class="tag">2D Positional Encoding</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">01 | Adelic Operation-preserved Embeddings (AOE)</div>
+  <div class="page-num">2 / 9</div>
+</div>
+
+<!-- ============ SLIDE 3 : PROJECT 02 - PFE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">02 — Prime Fourier Embeddings (PFE)</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 02 | HARMONIC ANALYSIS &amp; REPRESENTATION THEORY (CO-FIRST AUTHOR)</span>
+        <div class="project-title">Prime Fourier Embeddings (PFE)</div>
+        <div class="project-sub">Unit-circle prime channel encoding with a Schur's Lemma proof of exact block-diagonal decoupling across prime bases</div>
+      </div>
+      <div class="venue-line">ICML 2026 Workshop AI4MATH (Seoul) | Co-1st Author</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.96;">
+      <div class="subhead">Formulation &amp; Block-Diagonal Decomposition</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        To remove discrete wrap-around jumps in AOE, we map $a \in \mathbb{Z}$ onto unit-circle ($S^1$) rotations per prime $p$ and depth $d$:
+        <div style="text-align:center; margin:1.6mm 0; font-size:9.2pt; color:var(--navy); font-weight:600;">
+          $$\text{PFE}_{p,d}(a) = \left[\cos\!\left(\frac{2\pi a}{p^{d+1}}\right),\; \sin\!\left(\frac{2\pi a}{p^{d+1}}\right)\right] \in \mathbb{R}^2$$
+        </div>
+        <div style="background:var(--accent-light); border:0.5pt solid #E5C97B; border-radius:1.8mm; padding:2.2mm 2.8mm; margin-top:2mm;">
+          <b style="color:var(--navy);">Theorem (Block-Diagonal Decomposition via Schur's Lemma)</b><br/>
+          Because distinct prime channels form non-isomorphic irreducible representations of the shift $\rho(b)$ on $\mathbb{Z}/N\mathbb{Z}$, any equivariant linear layer $T$ splits into independent blocks:
+          <div style="text-align:center; margin-top:1mm; font-weight:700; color:var(--blue); font-size:9pt;">
+            $$T \circ \rho(b) = \rho(b) \circ T \implies T = \bigoplus_{p,\, d} T_{p, d}$$
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead">Empirical Verification Setup</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Setup</b>: Trained a 2-layer encoder + classifier on <code>(a + b) mod N</code>, then ablated individual prime channels one by one.</li>
+          <li><b>Hypothesis</b>: Under the Chinese Remainder Theorem (CRT), only prime divisors of $N$ should affect test accuracy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.04;">
+      <div class="subhead">Prime Channels &amp; Zero Cross-Talk Block-Diagonal Structure</div>
+      <div class="figure-box" style="margin-bottom:3mm;">
+        <svg viewBox="0 0 420 132" width="100%" height="145">
+          <rect x="6" y="6" width="44" height="22" rx="4" fill="#E5C97B"/>
+          <text x="28" y="21" font-size="9" fill="#14283D" text-anchor="middle" font-weight="700">p=3</text>
+          <rect x="56" y="6" width="358" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.7"/>
+          <text x="235" y="21" font-size="8.2" fill="#222" text-anchor="middle">cos(2πa/3¹), sin(2πa/3¹)  |  cos(2πa/3²), sin(2πa/3²)  |  …</text>
+
+          <rect x="6" y="34" width="44" height="22" rx="4" fill="#9CC7A0"/>
+          <text x="28" y="49" font-size="9" fill="#123A20" text-anchor="middle" font-weight="700">p=5</text>
+          <rect x="56" y="34" width="358" height="22" rx="3" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.7"/>
+          <text x="235" y="49" font-size="8.2" fill="#222" text-anchor="middle">cos(2πa/5¹), sin(2πa/5¹)  |  cos(2πa/5²), sin(2πa/5²)  |  …</text>
+
+          <rect x="6" y="70" width="408" height="56" rx="4" fill="#F5F8FC" stroke="#A6BDD8" stroke-width="0.8"/>
+          <text x="18" y="87" font-size="8.4" fill="#14283D" font-weight="700">Equivariant Operator T: Block-Diagonal Structure (Off-Diagonal = 0)</text>
+          <rect x="18" y="95" width="90" height="24" rx="3" fill="#E5C97B"/>
+          <text x="63" y="111" font-size="8.2" fill="#14283D" text-anchor="middle" font-weight="700">Block T_(p=3)</text>
+          <rect x="120" y="95" width="90" height="24" rx="3" fill="#9CC7A0"/>
+          <text x="165" y="111" font-size="8.2" fill="#123A20" text-anchor="middle" font-weight="700">Block T_(p=5)</text>
+          <text x="232" y="111" font-size="10" fill="#525E6E" text-anchor="middle">⊕ … ⊕</text>
+          <rect x="256" y="95" width="94" height="24" rx="3" fill="#85ABD4"/>
+          <text x="303" y="111" font-size="8.2" fill="#14283D" text-anchor="middle" font-weight="700">Block T_(p=59)</text>
+        </svg>
+      </div>
+
+      <div class="subhead">Accuracy Drop Upon Prime Channel Ablation (%p)</div>
+      <table>
+        <tr><th>Integer Range</th><th>Drop Divisor Prime</th><th>Drop Non-Divisor Prime</th></tr>
+        <tr><td>[0, 100)</td><td><b>−75.1%p</b></td><td>−1.8%p</td></tr>
+        <tr><td>[0, 1000)</td><td><b>−88.0%p</b></td><td>−0.7%p</td></tr>
+        <tr><td>[0, 4000)</td><td><b>−88.3%p</b></td><td>−0.6%p</td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>Key Result</b>: Dropping task-relevant divisor primes cuts accuracy by <b>60–92%p</b> while irrelevant channels stay within noise, matching the theoretical block-diagonal decomposition.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">02 | Prime Fourier Embeddings (PFE)</div>
+  <div class="page-num">3 / 9</div>
+</div>
+
+<!-- ============ SLIDE 4 : PROJECT 03 - FINANCE JARVIS ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">03 — Finance Jarvis: Multi-Broker Trading, Backtesting &amp; Local SLM Platform</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 03 | MULTI-BROKER SSOT ENGINE · BIAS-FREE BACKTESTER · LOCAL GPU FINOPS</span>
+        <div class="project-title">Finance Jarvis — Multi-Broker Trading &amp; Local SLM Platform</div>
+        <div class="project-sub">KIS (KR) &amp; Meritz (US) stateful engine with shared live/backtest code (SSOT), RTX 3090 local SLM routing, and 2+ months continuous operation</div>
+      </div>
+      <div class="venue-line">40.9k LOC | 279 Tests | 5 Daemons | 2,006 Cycles / 10,061 Snapshots</div>
+    </div>
+  </div>
+
+  <div class="subhead">Architecture — KR Flow &amp; US 3-Sleeve (SSOT) | Order FSM &amp; Risk Guards | RTX 3090 Local SLM &amp; Replay</div>
+  <div class="figure-box" style="margin-bottom:3.2mm;">
+    <svg viewBox="0 0 920 110" width="100%" height="118">
+      <defs>
+        <marker id="fj1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker>
+        <marker id="fj2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#A62626"/></marker>
+      </defs>
+
+      <rect x="8" y="8" width="186" height="52" rx="4" fill="#E1EBF5" stroke="#A6BDD8" stroke-width="0.9"/>
+      <text x="101" y="27" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">1. KR Flow + US 3-Sleeve</text>
+      <text x="101" y="41" font-size="7.4" fill="#525E6E" text-anchor="middle">KR: Tech/Flow/Regime + WS Plunge</text>
+      <text x="101" y="53" font-size="7.4" fill="#215482" text-anchor="middle" font-weight="700">US: Core 65 / NAV-Guard 30 / SGOV</text>
+      <line x1="194" y1="34" x2="214" y2="34" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="216" y="8" width="172" height="52" rx="4" fill="#215482"/>
+      <text x="302" y="27" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">2. intel-master + RTX 3090</text>
+      <text x="302" y="41" font-size="7.4" fill="#E1EBF5" text-anchor="middle">1-Writer/N-Reader Event Merge</text>
+      <text x="302" y="53" font-size="7.4" fill="#F2D06B" text-anchor="middle" font-weight="700">laya-router SLM: 76.9% (USD 0)</text>
+      <line x1="388" y1="34" x2="408" y2="34" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="410" y="8" width="160" height="52" rx="4" fill="#3772A8"/>
+      <text x="490" y="27" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">3. KIS / Meritz FSM</text>
+      <text x="490" y="41" font-size="7.4" fill="#EAF1F8" text-anchor="middle">SQLite order_intents Ledger</text>
+      <text x="490" y="53" font-size="7.4" fill="#EAF1F8" text-anchor="middle">Zero-Retry POST · 1:1 Match</text>
+      <line x1="570" y1="34" x2="590" y2="34" stroke="#A62626" stroke-width="1.4" marker-end="url(#fj2)"/>
+
+      <rect x="592" y="8" width="144" height="52" rx="4" fill="#FCEAEA" stroke="#A62626" stroke-width="1"/>
+      <text x="664" y="27" font-size="8.8" fill="#A62626" text-anchor="middle" font-weight="700">Hard Risk Gates</text>
+      <text x="664" y="41" font-size="7.4" fill="#A62626" text-anchor="middle">UNKNOWN Fill Lock</text>
+      <text x="664" y="53" font-size="7.4" fill="#A62626" text-anchor="middle">Stop / NAV Guard Priority</text>
+      <line x1="736" y1="34" x2="756" y2="34" stroke="#215482" stroke-width="1.4" marker-end="url(#fj1)"/>
+
+      <rect x="758" y="8" width="154" height="52" rx="4" fill="#14283D"/>
+      <text x="835" y="27" font-size="8.8" fill="#F2D06B" text-anchor="middle" font-weight="700">SSOT Backtest &amp; Log</text>
+      <text x="835" y="41" font-size="7.4" fill="#fff" text-anchor="middle">10,061 Audit Snapshots</text>
+      <text x="835" y="53" font-size="7.4" fill="#DCE7F3" text-anchor="middle">IS/OOS · Tax &amp; Slippage</text>
+
+      <rect x="8" y="72" width="904" height="30" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="0.9"/>
+      <text x="460" y="91" font-size="8.3" fill="#4D3600" text-anchor="middle" font-weight="700">Live Telemetry (2+ Months, 4 Accounts + intel-master): 2,006 Cycles · 412 Fills · Weekly API Spend USD 0.22–0.96 (3-Tier FinOps)</text>
+    </svg>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.98;">
+      <div class="subhead">Bias Control, Debugging &amp; Local GPU Offloading</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Bias &amp; Concentration Checks</b>: Shared live/backtest code (SSOT) with causal listing inclusion (no survivorship/look-ahead bias), integer shares, and 15% US dividend tax. Tested equal-blend weights (<code>blend_50_50</code>, <b>Sharpe 1.60</b>) to check single-stock concentration risk.</li>
+          <li><b>Data-Driven Rule Fixes</b>: Replay audits caught an 83-cycle API starvation bug, covered-call NAV erosion (fixed via raw-close <code>SMA20</code> guard), and downtrend re-entry loops (regime/cooldown/ATR fixes cut KR stops by <b>71.4%</b>).</li>
+          <li><b>RTX 3090 Local SLM</b>: Benchmarked 3 local SLMs on 40 golden cases and promoted <code>laya-router</code> to active, serving <b>76.9%</b> of 3,200 live calls at <b>USD 0</b> (22.5–51.3ms).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.02;">
+      <div class="subhead">Simulation Summary (Realistic Friction, Tax &amp; IS/OOS Splits)</div>
+      <table>
+        <tr><th>Strategy &amp; Window</th><th>Return</th><th>Benchmark</th><th>Sharpe</th><th>Key Risk / Split</th></tr>
+        <tr><td><b>KR Multi-Signal (6M)</b></td><td><b>+33.46%</b></td><td>S&amp;P +5.79%</td><td><b>2.03</b></td><td>Stops −71.4% (35→10)</td></tr>
+        <tr><td><b>KR Multi-Signal (1Y)</b></td><td><b>+101.14%</b></td><td>S&amp;P +11.92%</td><td><b>1.96</b></td><td>Sortino 2.45 · Win 61.5%</td></tr>
+        <tr><td><b>US 3-Sleeve (3Y Pre-Tax)</b></td><td><b>+126.14%</b></td><td>VOO +66.36%</td><td><b>1.72</b></td><td>CAGR 31.4% · MDD −15.6%</td></tr>
+        <tr><td><b>US 3-Sleeve (3Y Post-Tax)</b></td><td><b>+116.89%</b></td><td>QQQ +69.93%</td><td><b>1.63</b></td><td><b>IS +68.1% / OOS +29.6%</b></td></tr>
+      </table>
+
+      <div class="callout-accent" style="margin-top:auto;">
+        <b>Key Result</b>: Combining bias-free SSOT backtesting, replay-driven failure fixes, and local GPU SLM offloading produced a 40.9k-LOC, 279-test system running continuously across 5 daemons.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">03 | Finance Jarvis Multi-Broker Trading, Backtesting &amp; Local SLM Platform</div>
+  <div class="page-num">4 / 9</div>
+</div>
+
+<!-- ============ SLIDE 5 : PROJECT 04 - KOLON-BO ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">04 — KOLON-BO: Constrained Multi-Objective Bayesian Optimization</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 04 | CONSTRAINED BAYESIAN OPTIMIZATION · DEPLOYED &amp; PATENTED</span>
+        <div class="project-title">KOLON-BO — Constrained Multi-Objective Bayesian Optimization</div>
+        <div class="project-sub">Gaussian Process + solo AutoML surrogates with Dirichlet-Rescale (DRS) simplex sampling and dual-window range recovery</div>
+      </div>
+      <div class="venue-line">Kolon Industries R&amp;D | Patent 10-2025-0195253 | Deployed</div>
+    </div>
+  </div>
+
+  <div class="subhead">Two-Track Surrogate &amp; Constrained Simplex Optimization Pipeline</div>
+  <div class="figure-box" style="margin-bottom:3.4mm;">
+    <svg viewBox="0 0 920 112" width="100%" height="122">
+      <defs><marker id="kb1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+
+      <rect x="8" y="28" width="160" height="56" rx="4" fill="#E1EBF5" stroke="#A6BDD8" stroke-width="0.9"/>
+      <text x="88" y="48" font-size="8.8" fill="#14283D" text-anchor="middle" font-weight="700">Constrained Space</text>
+      <text x="88" y="63" font-size="7.5" fill="#525E6E" text-anchor="middle">Sum-to-100%, Cost,</text>
+      <text x="88" y="75" font-size="7.5" fill="#215482" text-anchor="middle" font-weight="700">Cardinality &amp; 5% Step</text>
+
+      <line x1="168" y1="45" x2="206" y2="26" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+      <line x1="168" y1="67" x2="206" y2="86" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="208" y="6" width="196" height="44" rx="4" fill="#215482"/>
+      <text x="306" y="24" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">Gaussian Process (GP)</text>
+      <text x="306" y="39" font-size="7.5" fill="#E1EBF5" text-anchor="middle">Continuous properties (μ, σ)</text>
+
+      <rect x="208" y="62" width="196" height="44" rx="4" fill="#3772A8"/>
+      <text x="306" y="80" font-size="8.8" fill="#fff" text-anchor="middle" font-weight="700">AutoML Classifier (Solo)</text>
+      <text x="306" y="95" font-size="7.5" fill="#F2D06B" text-anchor="middle" font-weight="700">CatBoost + Extra Trees P(valid)</text>
+
+      <line x1="404" y1="28" x2="442" y2="50" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+      <line x1="404" y1="84" x2="442" y2="62" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="444" y="14" width="248" height="84" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="1"/>
+      <text x="568" y="34" font-size="9" fill="#14283D" text-anchor="middle" font-weight="700">Range Portfolio Recovery Optimizer</text>
+      <text x="568" y="51" font-size="7.8" fill="#4D3600" text-anchor="middle">1. DRS Uniform Simplex Sampling</text>
+      <text x="568" y="66" font-size="7.8" fill="#4D3600" text-anchor="middle">2. Vectorized qEHVI Range Acquisition</text>
+      <text x="568" y="82" font-size="7.8" fill="#215482" text-anchor="middle" font-weight="700">3. Dual-Window Bounds (L_k ≤ μ_k ≤ U_k)</text>
+
+      <line x1="692" y1="56" x2="724" y2="56" stroke="#215482" stroke-width="1.4" marker-end="url(#kb1)"/>
+
+      <rect x="726" y="14" width="186" height="84" rx="4" fill="#14283D"/>
+      <text x="819" y="36" font-size="9" fill="#F2D06B" text-anchor="middle" font-weight="700">Deployment &amp; Follow-up</text>
+      <text x="819" y="54" font-size="7.8" fill="#fff" text-anchor="middle">• Docker Enterprise Package</text>
+      <text x="819" y="69" font-size="7.8" fill="#DCE7F3" text-anchor="middle">• Deployed at Kolon Ind.</text>
+      <text x="819" y="84" font-size="7.8" fill="#F2D06B" text-anchor="middle">• Follow-up: BO + LLM Agent</text>
+    </svg>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:1;">
+      <div class="subhead">Problem Formulation &amp; Contributions</div>
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Diverse Portfolio Recovery</b>: Reframed formulation design from finding one optimum to recovering multiple distinct valid candidates inside target windows $L_k \le f_k(x) \le U_k$.</li>
+          <li><b>Metric Reversal Analysis</b>: Showed that Hit Rate hides severe proposal concentration and reverses rankings against Distinct Valid Designs; diagnosed hinge saturation in scalarized acquisitions.</li>
+          <li><b>My Role</b>: Solo-built the binary <b>AutoML module</b> for the Kolon R&amp;D team (3 members); led mathematical formulation and <b>3,570 benchmark runs</b> in the follow-up study.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1;">
+      <div class="subhead">Benchmark Summary (MatFormBench &amp; Olympus, 3,570 Runs)</div>
+      <table>
+        <tr><th>Metric</th><th>Baseline</th><th>Our Method</th></tr>
+        <tr><td><b>Distinct Valid Designs (vs. Best External)</b></td><td>1.0×</td><td><b>1.3× – 2.2×</b></td></tr>
+        <tr><td><b>vs. Tolerance-Ball Methods</b></td><td>1.0×</td><td><b>3.7× – 7.2×</b></td></tr>
+        <tr><td><b>Hit-to-Distinct Conversion Rate</b></td><td>2% – 33%</td><td><b>34% – 93%</b></td></tr>
+      </table>
+
+      <div class="callout" style="margin-top:auto;">
+        <b>Key Result</b>: Replaced rejection-sampling bottlenecks with DRS and dual-window qEHVI, achieving 1.3–2.2× more distinct valid designs, enterprise deployment, and Patent 10-2025-0195253.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">04 | KOLON-BO Constrained Multi-Objective Bayesian Optimization</div>
+  <div class="page-num">5 / 9</div>
+</div>
+
+<!-- ============ SLIDE 6 : PROJECT 05 - OPC & FM-RECOVERY ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">05 — OPC &amp; FM-Recovery: Machine Unlearning Audit &amp; Deep Forgetting</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 05 | LEAST-SQUARES FEATURE AUDIT · ORIGIN CONTRACTION (3RD AUTHOR | 2 PATENTS)</span>
+        <div class="project-title">One-Point Contraction (OPC) &amp; FM-Recovery</div>
+        <div class="project-sub">Exposing latent retention in 14 unlearning methods via 4-second OLS inverse mapping, and blocking recovery via origin contraction</div>
+      </div>
+      <div class="venue-line">ICCV 2025 Workshop U&amp;ME (3rd Author) | 2 Patents</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.98;">
+      <div class="subhead">Formulation &amp; Theoretical Guarantees</div>
+      <div class="figure-box small" style="margin-bottom:2.8mm;">
+        <b>1. FM-Recovery Linear Audit (4s Runtime, 2 Patents)</b>
+        <div style="text-align:center; margin:1.2mm 0; font-size:9pt; color:var(--navy);">
+          $$W^* = \arg\min_W \sum_{x \in \mathcal{D}_{\text{val}}} \left\| f_0(x) - W f_{\text{un}}(x) \right\|_2^2$$
+        </div>
+        Solved on held-out $\mathcal{D}_{\text{val}}$ without touching forget data $\mathcal{D}_f$ to measure hidden-layer retention.
+      </div>
+
+      <div class="figure-box small" style="margin-bottom:2.8mm;">
+        <b>2. One-Point Contraction (OPC) Objective</b>
+        <div style="text-align:center; margin:1.2mm 0; font-size:9pt; color:var(--blue);">
+          $$\mathcal{L}_{\text{OPC}} = \lambda_r \mathcal{L}_{\text{CE}}(\mathcal{D}_r) + \lambda_f \mathbb{E}_{x \sim \mathcal{D}_f} \left[ \|\mathbf{m}_\theta(x)\|_2 \right]$$
+        </div>
+        Contracts forget-set features to the origin $\mathbf{0}$, eliminating linear separability.
+      </div>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Max Entropy</b>: As features collapse to $\mathbf{0}$, Schur-concavity guarantees predictive entropy reaches $\log C$.</li>
+          <li><b>Relearning Defense</b>: Origin collapse forces weight gradients $\nabla_W \mathcal{L}_{\text{CE}} = (\hat{y}-y)z^\top \to \mathbf{0}$, blocking few-shot recovery.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.02;">
+      <div class="subhead">Quantitative Evaluation — Deep Forgetting (CIFAR-10)</div>
+      <table style="margin-bottom:3mm;">
+        <tr><th>Method</th><th>Unlearn $\mathcal{D}_f$ (↓)</th><th>FM-Rec $\mathcal{D}_f$ (↓)</th><th>Relearn $\mathcal{D}_f$ (↓)</th></tr>
+        <tr><td>Pretrained</td><td>99.4%</td><td>99.4%</td><td>99.4%</td></tr>
+        <tr><td>Retrain (Ideal)</td><td>0.0%</td><td>70.3%</td><td>62.0%</td></tr>
+        <tr><td>14 Baselines (Mean)</td><td>0.0%</td><td>92.1%</td><td>88.5%</td></tr>
+        <tr><td>DELETE (CVPR '25)</td><td>0.0%</td><td>99.4%</td><td>99.5%</td></tr>
+        <tr style="background:#E1EBF5;"><td><b>OPC (Ours)</b></td><td><b>0.0%</b></td><td><b>45.0%</b></td><td><b>36.4%</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Surface vs. Deep Forgetting</b>: Baselines with 0% forget accuracy still leaked 90%+ accuracy under OLS inverse mapping; OPC dropped FM-Recovery to <b>45.0%</b> and relearning to <b>36.4%</b>.</li>
+          <li><b>Random 10% &amp; DDPM</b>: On random 10% forgetting (where Retrain retains 90.8%), OPC lowered forget accuracy to <b>8.27%</b> with <b>99.99%</b> retain accuracy, and erased <b>99.98%</b> of target classes in DDPM.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag-accent">ICCV 2025 W (3rd)</span><span class="tag-accent">2 Patents</span><span class="tag">OLS Audit</span><span class="tag">Schur-Concavity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">05 | One-Point Contraction (OPC) &amp; FM-Recovery</div>
+  <div class="page-num">6 / 9</div>
+</div>
+
+<!-- ============ SLIDE 7 : PROJECT 06 - POKE ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">06 — POKE: First-Order Sensitivity &amp; Scoring-Graph Lock-in</span>
+  </div>
+
+  <div class="project-header">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">PROJECT 06 | FIRST-ORDER SENSITIVITY · COMPUTATION-GRAPH BIAS (3RD AUTHOR)</span>
+        <div class="project-title">POKE — Probe Offline, Keep Efficiently for VLA Models</div>
+        <div class="project-sub">Diagnosing online pruning selection bias (scoring-graph lock-in) and distilling single-probe Jacobian sensitivity into a &lt;0.3M MLP</div>
+      </div>
+      <div class="venue-line">arXiv:2611.21033 [cs.CV] | Nov 2026 | Lab Collaboration (3rd)</div>
+    </div>
+  </div>
+
+  <div class="cols2" style="flex:1;">
+    <div class="col" style="flex:0.98;">
+      <div class="subhead">Single-Probe Sensitivity &amp; Lock-in Bias</div>
+      <div class="figure-box small" style="margin-bottom:3mm;">
+        Defined token importance via the first-order action change $s_i = \|J_i \delta_i\|_2$ when replacing token $i$ with the camera mean, estimated in <b>1 backward pass</b> using a shared random probe $v$.
+        <ul class="bullets" style="margin-top:2mm;">
+          <li><b>56–70× Cheaper Probing</b>: Matches exact multi-pass Jacobians (intra-camera Spearman <b>0.80</b>; top-16 tokens hold 84% of sensitivity energy).</li>
+          <li><b>Lock-in Bias Proof</b>: Scoring on an already-pruned graph severs dropped-token paths; even with random masks, pruned-graph scoring re-selects <b>59%</b> of previous tokens (vs. 6% chance).</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Offline Probing → &lt;0.3M Stateless Student</div>
+      <div class="figure-box small" style="flex:1;">
+        Computed offline full-graph sensitivity labels on frozen VLA policies (0.3–0.7 GPU-h/suite) and distilled them into a <b>&lt;0.3M MLP</b> (140K–271K params). Online inference runs in a single forward pass with no mask history, pruning 93.75% of visual tokens.
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.02;">
+      <div class="subhead">LIBERO Benchmark (93.75% Pruning: 32 / 512 Tokens Kept)</div>
+      <table style="margin-bottom:3mm;">
+        <tr><th>VLA Backbone</th><th>Vanilla</th><th>VLA-Pruner</th><th>POKE (Ours)</th><th>Speedup</th></tr>
+        <tr><td><b>OpenVLA-OFT</b> (4-Suite)</td><td>96.70%</td><td>89.25%</td><td><b>95.15% (+5.90%p)</b></td><td><b>1.85×</b></td></tr>
+        <tr><td><b>$\pi_{0.5}$ Flow-Matching</b></td><td>96.50%</td><td>75.05%</td><td><b>90.80% (+15.75%p)</b></td><td><b>1.26×</b></td></tr>
+        <tr><td><b>OpenVLA</b> (32/256)</td><td>73.50%</td><td>63.80%</td><td><b>71.75% (+7.95%p)</b></td><td><b>1.35×</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Perturbation Stability (LIBERO-Plus, 2,508 Tasks)</b>: Trained only on clean data, POKE keeps <b>90–92%</b> of Vanilla accuracy on OpenVLA-OFT and <b>82%</b> on $\pi_{0.5}$ (68.4% vs. VLA-Pruner 41.0%).</li>
+          <li><b>Compute Footprint</b>: Cuts $\pi_{0.5}$ VLM backbone FLOPs by <b>4.4×</b> and prefix latency by <b>2.46×</b>; one unified student matches per-suite models (<b>90.55%</b>).</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag-accent">arXiv:2611.21033 (3rd)</span><span class="tag">Jacobian Sensitivity</span><span class="tag">Selection Bias</span><span class="tag">Distillation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">06 | POKE First-Order Sensitivity &amp; Scoring-Graph Lock-in</div>
+  <div class="page-num">7 / 9</div>
+</div>
+
+<!-- ============ SLIDE 8 : PROJECT 07 (PFVL) & PROJECT 08 (OPENRESEARCH) ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">07/08 — Formal Verification Agent (PFVL) &amp; Research Automation (Openresearch)</span>
+  </div>
+
+  <div class="cols2" style="flex:1; gap:6.5mm;">
+    <!-- Left Column: PFVL -->
+    <div class="col" style="flex:1; border-right:0.6pt solid var(--line); padding-right:6mm;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 07 | FORMAL VERIFICATION · PURE PYTHON FSM</span>
+        <div class="project-title" style="font-size:14.2pt;">PFVL: Lean4 Verifier-Guided Proof Agent</div>
+        <div class="project-sub" style="font-size:8.4pt;">Preprint (2025.05–06) | Compiler stderr feedback loop for formal proofs</div>
+      </div>
+
+      <table style="margin-bottom:3mm;">
+        <tr><th>Benchmark (Claude Opus 4)</th><th>Zero-Shot</th><th>PFVL</th></tr>
+        <tr><td><b>ProofNet (371 Problems)</b></td><td>4.58% (17)</td><td><b>8.63% (32) | 1.9×</b></td></tr>
+        <tr><td><b>MiniF2F (488 Problems)</b></td><td>17.21% (84)</td><td><b>19.26% (94)</b></td></tr>
+        <tr><td><b>MiniF2F Algebra (70)</b></td><td>74.29% (52)</td><td><b>88.57% (62)</b></td></tr>
+      </table>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Framework-Free Control</b>: Built a pure-Python state machine converting stepwise proofs to Lean4 (v4.20.0) with up to 3 <code>stderr</code>-guided self-correction rounds.</li>
+          <li><b>Latency Signal</b>: Across 5 frontier LLMs, valid proofs finished <b>~57% faster</b> than failed attempts, pointing to time-budgeted search pruning.</li>
+        </ul>
+        <div class="tagrow">
+          <span class="tag">Pure Python FSM</span><span class="tag">Lean4</span><span class="tag">Formal Verification</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Openresearch -->
+    <div class="col" style="flex:1;">
+      <div class="project-header" style="margin-bottom:2.8mm;">
+        <span class="project-kicker">PROJECT 08 | MULTI-AGENT RESEARCH AUTOMATION (SOLO)</span>
+        <div class="project-title" style="font-size:14.2pt;">Openresearch Autonomous Research Loop</div>
+        <div class="project-sub" style="font-size:8.4pt;">2026.10 – Present | 3-party governance, approval-hash gate &amp; 3-GPU 24h loop</div>
+      </div>
+
+      <div class="figure-box" style="margin-bottom:3mm; padding:2.4mm;">
+        <svg viewBox="0 0 410 72" width="100%" height="78">
+          <defs><marker id="or1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#215482"/></marker></defs>
+          <rect x="4" y="10" width="84" height="50" rx="4" fill="#14283D"/>
+          <text x="46" y="31" font-size="8.2" fill="#F2D06B" text-anchor="middle" font-weight="700">PI (Human)</text>
+          <text x="46" y="46" font-size="7" fill="#fff" text-anchor="middle">Direction &amp; Review</text>
+          <line x1="88" y1="35" x2="106" y2="35" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="108" y="10" width="90" height="50" rx="4" fill="#215482"/>
+          <text x="153" y="31" font-size="8.2" fill="#fff" text-anchor="middle" font-weight="700">Builder</text>
+          <text x="153" y="46" font-size="7" fill="#E1EBF5" text-anchor="middle">Plan &amp; Exp. Code</text>
+          <line x1="198" y1="35" x2="216" y2="35" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="218" y="10" width="94" height="50" rx="4" fill="#FBF7EC" stroke="#E5C97B" stroke-width="1"/>
+          <text x="265" y="31" font-size="8.2" fill="#4D3600" text-anchor="middle" font-weight="700">Red Team</text>
+          <text x="265" y="46" font-size="7" fill="#A62626" text-anchor="middle" font-weight="700">Approval Hash</text>
+          <line x1="312" y1="35" x2="330" y2="35" stroke="#215482" stroke-width="1.3" marker-end="url(#or1)"/>
+
+          <rect x="332" y="10" width="74" height="50" rx="4" fill="#FCEAEA" stroke="#A62626" stroke-width="1"/>
+          <text x="369" y="31" font-size="8" fill="#A62626" text-anchor="middle" font-weight="700">GPU Gate</text>
+          <text x="369" y="46" font-size="7" fill="#A62626" text-anchor="middle" font-weight="700">0 Rogue Runs</text>
+        </svg>
+      </div>
+
+      <div class="figure-box small" style="flex:1;">
+        <ul class="bullets">
+          <li><b>Execution Gatekeeper</b>: Separated experiment building from critical auditing; GPU jobs run only with a valid cryptographic <b>Approval Hash</b> (0 unauthorized runs).</li>
+          <li><b>24h Multi-GPU Loop</b>: Linked 3 GPU nodes via SSH and <code>tmux</code> (alongside lab A100 40GB × 3 / A6000 48GB × 5 Docker workflows) with Git state snapshots to bound active context.</li>
+          <li><b>2-Stage Citation Audit</b>: Combined alphaXiv API retrieval with live web verification to block phantom references.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">07/08 | PFVL Formal Verification &amp; Openresearch Automation</div>
+  <div class="page-num">8 / 9</div>
+</div>
+
+<!-- ============ SLIDE 9 : KCC 2024, SK MAGIC, SCPC ============ -->
+<div class="page">
+  <div class="topbar">
+    <span class="tag-top">SUHYUN BAE | PORTFOLIO</span>
+    <span class="doc-label">09–11 — Metric Diagnostics (KCC '24), Industry DS (SK Magic) &amp; Competitions (SCPC)</span>
+  </div>
+
+  <div class="project-header" style="margin-bottom:3.4mm;">
+    <div class="project-head-row">
+      <div>
+        <span class="project-kicker">ADDITIONAL EXPERIENCE | METRIC ANALYSIS · INDUSTRY DS · COMPRESSION</span>
+        <div class="project-title" style="font-size:15pt;">Metric Diagnostics, Spatial Modeling &amp; On-Device Compression</div>
+      </div>
+      <div class="venue-line">KCC 2024 (1st) | SK Magic DS Intern | 2025 SCPC Top 9%</div>
+    </div>
+  </div>
+
+  <div class="cols3" style="flex:1;">
+    <!-- Card 1 -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">09 | KCC 2024 (1st Author)</span>
+          <span class="tiny muted"><b>Jun 2024 · Jeju</b></span>
+        </div>
+        <div style="font-size:10.6pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">QA Hallucination Taxonomy &amp; Metric Limits</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>5-Stage Taxonomy</b>: Categorized QA errors from sentence collapse (Type 1) to qualifier omission (Type 4) and causal reversal (Type 5).</li>
+          <li><b>Metric Blind Spots</b>: Showed that BLEU, METEOR, and ROUGE-L miss up to <b>99%</b> of Type 4 and Type 5 errors.</li>
+          <li><b>Research Continuity</b>: Directly motivated my subsequent representation work (AOE and PFE).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">10 | SK Magic (SK Intellix)</span>
+          <span class="tiny muted"><b>2024.07–2025.02</b></span>
+        </div>
+        <div style="font-size:10.6pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">Data Scientist Intern — Spatial Modeling</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>Zero-Base Metric</b>: In an early autonomous air purifier TF with no clean data, defined an <b>EPA-based indoor health risk index</b> with Yonsei and Seokyeong Univ. labs.</li>
+          <li><b>IDW Interpolation</b>: Built an Inverse Distance Weighting (IDW) sensor-placement and routing algorithm from sparse sensor readings.</li>
+          <li><b>Handoff</b>: Packaged the model as a reusable Python library for the mobile app team and led technical partner meetings (Garmin Korea).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col">
+      <div class="figure-box" style="flex:1; display:flex; flex-direction:column; padding:3.4mm 3.8mm;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2mm;">
+          <span class="tag-accent">11 | 2025 SCPC (Top 9%)</span>
+          <span class="tiny muted"><b>23rd · Samsung</b></span>
+        </div>
+        <div style="font-size:10.6pt; font-weight:700; color:var(--navy); margin-bottom:2.4mm;">On-Device VLM &amp; Competitive ML</div>
+        <ul class="bullets small" style="flex:1;">
+          <li><b>2025 SCPC Finalist (23rd, Top 9%)</b>: Under &lt;3B parameter and single RTX 3090 limits, paired KOSMOS-2 (1.95B) with Flan-T5 (0.78B).</li>
+          <li><b>Optimization</b>: Applied 4-bit QLoRA, Flash Attention v2, <code>torch.compile</code>, and curriculum learning for <b>75% VRAM reduction and 1.2× speedup</b>.</li>
+          <li><b>2023 AI Grand Challenge (7th)</b>: Generated 3,000+ multi-answer QA pairs in 2 days and trained Electra with continual learning.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:3mm; display:flex; justify-content:space-between; align-items:center;">
+    <span><b>Contact</b>: Suhyun Bae (Korea Univ. Mathematics M.S., GPA 4.19/4.5) &nbsp;|&nbsp; baeshstar@gmail.com &nbsp;|&nbsp; +82-10-3357-4231</span>
+    <span><b>GitHub</b>: github.com/Ricepunchb &nbsp;|&nbsp; <b>Scholar</b>: Suhyun Bae</span>
+  </div>
+
+  <div class="slide-foot">09–11 | Metric Diagnostics, Industry DS &amp; Competitive ML</div>
+  <div class="page-num">9 / 9</div>
+</div>
+
+</div><!-- /#viewer -->
+
+<script>
+(function(){
+  var viewer = document.getElementById('viewer');
+  var label = document.getElementById('zoomLabel');
+  var buttons = document.querySelectorAll('#toolbar button[data-mode]');
+  var PAGE_W = 338.67 / 25.4 * 96;
+  var PAGE_H = 190.5 / 25.4 * 96;
+  var mode = 'page';
+
+  function apply(){
+    var vw = document.documentElement.clientWidth;
+    var vh = window.innerHeight - 44 - 24;
+    var s = 1;
+    if (mode === 'width') s = (vw - 48) / PAGE_W;
+    else if (mode === 'page') s = Math.min((vw - 48) / PAGE_W, vh / PAGE_H);
+    s = Math.max(0.35, Math.min(s, 2.2));
+    viewer.style.zoom = s;
+    label.textContent = Math.round(s * 100) + '%';
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-mode');
+      buttons.forEach(function(x){ x.classList.toggle('active', x === b); });
+      apply();
+    });
+  });
+  window.addEventListener('resize', apply);
+  apply();
+})();
+</script>
+
+</body>
+</html>
