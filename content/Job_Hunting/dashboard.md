@@ -12,7 +12,7 @@ TABLE
   상태,
   비고
   
-FROM "Job_Hunting/2026하반기/logs" 
+FROM "Job_Hunting/2027상반기/logs" 
 SORT 상태 DESC
 
 ```

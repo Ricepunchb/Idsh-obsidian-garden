@@ -73,9 +73,9 @@ title: 하나은행 AI 퀀트
 | 공고 요구사항 / 우대사항 | 보유 실적 및 매칭 소재 (`내 포트폴리오 아이템 정리` 기준) |
 | :--- | :--- |
 | **수학/금융공학/컴공 등 석사 이상 (우대)** | 고려대학교 일반대학원 수학과 이학석사 (Mathematical Data Science, GPA 4.19/4.5, 2026.02 졸업) |
-| **계량분석(퀀트) 금융 투자 모델 개발·관리·운용** | **Finance Jarvis**: 국내 수급·시장 레짐 전략(6개월 +33.46% / Sharpe 2.03, 1년 +101.14% / Sharpe 1.96) & 미국 3-Sleeve 퀀트 엔진(3년 세후 +116.89% / Sharpe 1.63, 실전-백테스터 SSOT 구조) |
-| **LLM 및 Agentic AI 기반 투자 리서치 워크플로우 자동화 (우대)** | **Finance Jarvis (`intel-master` · 3-Tier FinOps)**: 네이버·DART·yfinance 멀티 소스 수집 + 2단계 `EventDeduper` + 로컬 SLM(`laya-router`) 76.9% 오프로딩(주간 `$0.22~$0.96`) + `AIRebalanceGuard` 3중 통제<br>**PFVL / Openresearch**: 외부 검증기 및 다중 에이전트 폐루프 파이프라인 직접 구현 |
-| **AI 투자 모델을 실제 트레이딩 시스템에 연동 운용 (우대)** | **Finance Jarvis**: KIS·메리츠 OpenAPI 비동기 연동, 5-데몬(4개 계좌 + `intel-master`) 2개월+ 무중단 운영(2,006 사이클 / 10,061 판단 스냅샷 / 412건 실체결), Order Intent FSM 비멱등성 복구 |
+| **계량분석(퀀트) 금융 투자 모델 개발·관리·운용** | **Finance Jarvis**: 국내 수급·레짐·수익보전 래칫 전략(6개월 +33.46%/Sharpe 2.03, 1년 +101.14%/Sharpe 1.96, 3년 대형주 +323.68%/MDD -22.29% vs KODEX 200 -50.70%) & 미국 3-Sleeve 퀀트 엔진(3년 순수 USD 세후 +116.89%/Sharpe 1.63, IS/OOS 일관 성과, 실전-백테스터 SSOT 구조) |
+| **LLM 및 Agentic AI 기반 투자 리서치 워크플로우 자동화 (우대)** | **Finance Jarvis (`intel-master` · 3-Tier FinOps · 미래전략실)**: 관세청·한은 ECOS·FRED·네이버·DART·YouTube 멀티 소스 수집 + 2단계 `EventDeduper`(9,867→7,213 사건 병합) + 로컬 SLM(`laya-router`) 83.0% 오프로딩(3주 8,422건, 주간 `$0.81~$1.20`) + Z-Score 선동 판독·`AIRebalanceGuard` 3중 통제 + Shadow 검증 1,614건<br>**PFVL / Openresearch**: 외부 검증기 및 다중 에이전트 폐루프 파이프라인 직접 구현 |
+| **AI 투자 모델을 실제 트레이딩 시스템에 연동 운용 (우대)** | **Finance Jarvis**: KIS·메리츠 OpenAPI 비동기 연동, Python 5.2만 줄·297개 자동화/레드팀 테스트, 5-데몬(4개 계좌 + `intel-master`) 2.5개월+ 무중단 운영(2,571 사이클 / 13,890 전수 스냅샷 / 542건 실체결), Order Intent FSM 비멱등성 복구 |
 | **대규모 금융 시계열·텍스트 데이터 수집/전처리/분석** | KIS REST/WS 1분 스트림(`MinuteFlowAggregator`)·호가단위/배당락/인과적 상장 보정 데이터 처리, 2023 AI Grand Challenge(3,000+ QA 자동 생성), KCC 2024 환각 평가 연구 |
 | **수리/통계 최적화 및 ML/DL 모델링** | **KOLON-BO (특허/전사 도입)**: 복합 제약 하 BO(DRS, qEHVI) + AutoML(CatBoost/Extra Trees) 앙상블<br>**Adele/PFE (NeurIPS/ICML 워크숍)**: 수치 표현 임베딩 연구 |
 
