@@ -8,7 +8,6 @@ tags:
 
 ```dataview
 TABLE
-  회사명 AS "회사", 
   상태,
   비고
   
