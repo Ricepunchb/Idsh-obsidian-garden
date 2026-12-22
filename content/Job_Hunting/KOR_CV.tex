@@ -17,43 +17,43 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{tabularx}
+\usepackage{setspace}
 \input{glyphtounicode}
 
 %------------------------------------------------------------------------------
 % 폰트 설정
 % - XeLaTeX 또는 LuaLaTeX 컴파일 권장 (Overleaf: Menu -> Compiler -> XeLaTeX)
-% - fonts/ 디렉토리에 FOO-*.ttf 파일이 포함되어 있어 추가 설치 없이 바로 빌드 가능합니다.
+% - fonts/ 디렉토리에 Pretendard-*.ttf 파일이 포함되어 있어 추가 설치 없이 빌드 가능합니다.
 %------------------------------------------------------------------------------
 \usepackage{iftex}
 
 \ifXeTeX
   \usepackage{kotex}
   \usepackage{fontspec}
-  % fonts/ 폴더의 TTF 파일을 직접 로드하여 영문/한글 모두 Asta Sans로 통일
   \setmainfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold,
     AutoFakeSlant = 0.2
   ]
   \setsansfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold,
     AutoFakeSlant = 0.2
   ]
   \setmainhangulfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold,
     AutoFakeSlant = 0.2
   ]
   \setsanshangulfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold,
     AutoFakeSlant = 0.2
@@ -64,20 +64,20 @@
   \usepackage{fontspec}
   \setmainfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold
   ]
   \setmainhangulfont{Pretendard}[
     Path = ./fonts/,
-    Extension = .ttf,
+    Extension = .otf,
     UprightFont = *-Regular,
     BoldFont = *-Bold
   ]
   \renewcommand{\familydefault}{\sfdefault}
 \else
   % pdfLaTeX 컴파일 환경 (TTF 직접 로드가 지원되지 않으므로 고딕 fallback)
-  % ※ Asta Sans 폰트를 렌더링하려면 XeLaTeX 또는 LuaLaTeX로 컴파일하세요.
+  % ※ Pretendard 폰트를 렌더링하려면 XeLaTeX 또는 LuaLaTeX로 컴파일하세요.
   \usepackage{kotex}
   \renewcommand{\familydefault}{\sfdefault}
 \fi\fi
@@ -88,43 +88,47 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% 여백 설정 (ATS 및 1~2페이지 최적화)
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+% 여백 및 행간 설정 (ATS 호환 및 2페이지 가독성 균형)
+\addtolength{\oddsidemargin}{-0.45in}
+\addtolength{\evensidemargin}{-0.45in}
+\addtolength{\textwidth}{0.9in}
+\addtolength{\topmargin}{-.45in}
+\addtolength{\textheight}{0.9in}
+\setstretch{1.15}
 
 \urlstyle{same}
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% 섹션 타이틀 서식 (구분선 포함)
-\titleformat{\section}{\Large\bfseries\raggedright}{}{0em}{}[\titlerule]
+% 섹션 타이틀 서식 (구분선 및 여백 확보)
+\titleformat{\section}{\Large\bfseries\raggedright}{}{0em}{}[\vspace{1.5pt}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
 
 % ATS 텍스트 추출 보장 (PDF to Unicode 매핑)
 \pdfgentounicode=1
 
-% 커스텀 명령어 정의
+% 커스텀 명령어 정의 (tabularx로 우측 여백 초과 방지)
 \newcommand{\resumeItem}[1]{\item\small{#1}}
 \newcommand{\resumeSubheading}[4]{
-\vspace{-1pt}\item
-  \begin{tabular*}{0.97\textwidth}[t]{p{0.80\textwidth}@{\extracolsep{\fill}}r}
+\vspace{1pt}\item
+  \begin{tabularx}{0.97\textwidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{10pt}}r@{}}
     \textbf{#1} & #2 \\
     \textit{#3} & \textit{#4} \\
-  \end{tabular*}\vspace{-5pt}
+  \end{tabularx}\vspace{-2pt}
 }
 \newcommand{\resumePublicationItem}[4]{
-\vspace{1pt}\item
-  \begin{tabular*}{0.97\textwidth}[t]{p{0.80\textwidth}@{\extracolsep{\fill}}r}
+\vspace{1.5pt}\item
+  \begin{tabularx}{0.97\textwidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{10pt}}r@{}}
     \textbf{#1} & #2 \\
-    \multicolumn{2}{p{0.97\textwidth}}{\small#3 \ $|$ \ #4} \\
-  \end{tabular*}\vspace{-2pt}
+    \multicolumn{2}{@{}p{0.97\textwidth}@{}}{\small#3 \ $|$ \ #4} \\
+  \end{tabularx}\vspace{0pt}
 }
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumeSubHeadingList}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingList}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, topsep=2pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemList}{\begin{itemize}[leftmargin=0.18in, itemsep=2pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
 
 %------------------------------------------------------------------------------
 \begin{document}
@@ -140,17 +144,12 @@
 \end{center}
 
 %---------- SUMMARY & RESEARCH INTERESTS ----------
-\section{핵심 요약 및 연구 관심 분야 (Summary \& Research Interests)}
+\section{핵심 요약 및 관심 분야 (Summary \& Interests)}
 \small{
-수학적 원리를 이용해 문제를 정의하고, 주어진 환경에서 가장 효율적으로 작동할 수 있게 설계하는 AI Research Engineer입니다. 대수정수론과 조화해석학을 접목한 독자적 수치 임베딩 이론을 증명해 NeurIPS 및 ICML 워크숍에 발표했으며 토크나이저와 내부 레이어를 직접 개조하는 독자 LLM 사전학습(Pretraining) 연구를 주도하고 있습니다. 단일 GPU 환경의 메모리 병목을 해소해 온디바이스 VLM 메모리를 75\% 절감(2025 SCPC 상위 9\%)했고 복합 제약을 푸는 베이지안 최적화 엔진을 구축해 코오롱인더스트리 전사 도입과 특허 출원을 완수했습니다. 나아가 프롬프트 튜닝에 머무르지 않고 기호 증명 컴파일러(Lean4)와 견고한 코드 가드레일을 결합해 모델의 환각과 예외 상황을 시스템 구조 안에서 통제하는 신뢰도 높은 자율 에이전트를 구축하는 데 집중하고 있습니다.
-\vspace{3pt}
+제 전문성의 기반은 수학과 AI입니다. 고려대학교 수학과 석사를 거쳐 현재 연구원으로 일하며 대수정수론과 조화해석학을 접목한 수치 임베딩 연구를 NeurIPS 2025(1저자)와 ICML 2026(공동 1저자) 워크숍에 발표했습니다. 응용 분야에서는 복합 제약 베이지안 최적화 모듈을 개발해 코오롱인더스트리 전사 도입과 특허 공동출원에 기여했고 2025 SCPC에서 온디바이스 VLM 메모리를 75\% 줄여 본선(상위 9\%)에 올랐습니다. 최근에는 Lean4 증명기 연동과 다중 에이전트 연구 자동화(Openresearch), 국내외 계좌를 무중단 운영하는 AI 자동투자 플랫폼(Finance Jarvis)처럼 자율 에이전트가 오류 없이 작동하는 시스템을 설계하고 있습니다.
+\vspace{4pt}
 
-\textbf{연구 관심 분야 (Research Interests)}:
-\begin{itemize}[leftmargin=0.2in, itemsep=-2pt, topsep=1pt]
-  \item \textbf{Representation Learning}
-  \item \textbf{Efficient Deep Learning}
-  \item \textbf{Autonomous Agents}
-\end{itemize}
+\textbf{관심 분야 (Interests)}: Mathematical AI $|$ Applied Optimization $|$ Agentic Systems
 }
 
 %---------- EDUCATION ----------
@@ -159,25 +158,25 @@
   \resumeSubheading
       {고려대학교 일반대학원}{2024.03 -- 2026.02}
       {이학석사, 수학과 (Mathematical Data Science)}{GPA: 4.19 / 4.5}
-      \resumeSubHeadingList
+      \resumeItemList
           \resumeItem{\textbf{지도교수}: 이동헌 $|$ \textbf{Master Capstone Project}: "Numbers Already Carry Their Own Embeddings"}
           \resumeItem{\textbf{주요 이수과목}: 딥러닝과 수학, 강화학습과 수학, 인공지능과 수학, 응용수학}
-      \resumeSubHeadingListEnd
+      \resumeItemListEnd
 
   \resumeSubheading
       {고려대학교 이과대학}{2018.03 -- 2024.02}
-      {이학사, 수학과}{GPA: 3.5 / 4.5}
-      \resumeSubHeadingList
+      {이학사, 수학과}{GPA: 3.50 / 4.50 (전공 3.62)}
+      \resumeItemList
           \resumeItem{\textbf{주요 이수과목}: 선형대수학, 인공지능의 수학적 기법, 응용정수론, 미적분학, 해석학, 대수학, 위상수학}
-      \resumeSubHeadingListEnd
+      \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 %---------- TECHNICAL SKILLS ----------
 \section{기술 역량 (Technical Skills)}
 \resumeSubHeadingList
-  \resumeItem{\textbf{프로그래밍 언어}: Python, \LaTeX, Lean4}
-  \resumeItem{\textbf{딥러닝 프레임워크}: PyTorch, Hugging Face (Transformers, PEFT, Accelerate), BoTorch}
-  \resumeItem{\textbf{시스템 및 엔지니어링}: Linux, Git, Docker, FastAPI, asyncio, SQLite, Streamlit, Pandas, NumPy}
+  \resumeItem{\textbf{언어 및 LLM API}: Python, SQL, Bash, Lean4, \LaTeX, LLM APIs (OpenAI, Anthropic, Gemini)}
+  \resumeItem{\textbf{딥러닝 및 최적화}: PyTorch, Hugging Face, BoTorch, QLoRA, Scikit-learn}
+  \resumeItem{\textbf{시스템 및 인프라}: FastAPI, Docker, Linux, Git, SQLite, Pandas, NumPy, Multi-GPU Cluster (A100, A6000)}
 \resumeSubHeadingListEnd
 
 %---------- CORE PROJECTS & RESEARCH ----------
@@ -185,57 +184,64 @@
 \resumeSubHeadingList
 
   \resumeSubheading
-      {Adele Ring 기반 결정론적 수치 임베딩 및 LLM 아키텍처 연구}{2025.07 -- 현재}
-      {고려대학교 수리인공지능연구실 (대표 연구, 1저자 / 공동 1저자)}{PyTorch, Llama, nanoGPT}
-      \resumeSubHeadingList
-          \resumeItem{LLM의 BPE 토큰 분할로 인한 수치 연산 오류 및 환각을 해결하기 위해, 유리수를 실수와 소수(Prime)별 $p$진수로 동시 전개하는 \textbf{학습 파라미터 없는 결정론적 텐서 임베딩(AOE)}을 설계하고 \textbf{Schur's Lemma}로 소수 채널 간 \textbf{Block-Diagonal 독립 분해}를 수학적으로 증명하여 선형 연산의 구조적 효율성 규명}
-          \resumeItem{수열·행렬의 대수적 규칙성을 추론하는 대수 조합론(ACD) 6개 분류 과제(13개 세팅)에서 파라미터 추가 없이 \textbf{평균 정확도를 66\%에서 92\%로 개선}(Weaving 과제 \textbf{100\% 달성})하여 \textbf{NeurIPS 2025 워크숍(1저자)} 및 \textbf{ICML 2026 워크숍(공동 1저자)} 채택}
-          \resumeItem{후속 연구로서 nanoGPT·Llama의 토크나이저, 임베딩 레이어, 출력 디코드 헤드(CRT 역산)를 직접 개조해 숫자를 단일 토큰(\texttt{<NUM>})으로 처리하고 \textbf{Custom Loss}와 \textbf{Muon 옵티마이저}를 결합한 밑바닥 사전학습(Pretraining) 파이프라인을 구축하여 실험 주도 중}
-      \resumeSubHeadingListEnd
+      {Adele Ring 및 Prime Fourier 수치 임베딩 연구 (AOE / PFE)}{2025.07 -- 현재}
+      {고려대학교 수리인공지능연구실 (대표 연구, 1저자 / 공동 1저자)}{PyTorch, Representation Theory}
+      \resumeItemList
+          \resumeItem{\textbf{AOE (NeurIPS 2025 워크숍, 1저자)}: BPE 토큰 분할로 생기는 수치 환각을 줄이기 위해 유리수를 실수와 소수별 $p$진수로 전개하는 무파라미터 결정론적 임베딩을 설계해, 6개 대수 조합론 과제(13개 세팅) 평균 정확도를 \textbf{66.9\%에서 91.1\%}로 높임 (Weaving \textbf{100\%})}
+          \resumeItem{\textbf{PFE (ICML 2026 워크숍, 공동 1저자)}: 정수를 소수별 단위원 회전으로 인코딩하고 \textbf{Schur's Lemma}로 선형 사상의 \textbf{블록 대각 독립 분해}를 증명했으며 $(a+b)\bmod N$에서 약수 소수 채널 제거 시 정확도가 \textbf{60--92\%p 하락}함을 검증}
+          \resumeItem{고정 인코더 실험을 넘어 일반 신경망이 Adele 수치 표현을 직접 활용할 수 있도록 아키텍처를 결합하는 후속 연구 진행 중}
+      \resumeItemListEnd
 
   \resumeSubheading
-      {2025 SCPC AI 챌린지: 온디바이스 VLM 경량화 및 추론 가속 연구}{2025.06 -- 2025.08}
-      {삼성전자, 삼성리서치 (본선 진출, 상위 9\% / 23위 달성)}{PyTorch, HuggingFace, QLoRA}
-      \resumeSubHeadingList
-          \resumeItem{3B 파라미터 미만 단일 GPU 제약 환경에서 일상 이미지를 이해하고 다지선다 고성능 추론을 수행하는 \textbf{Two-Stage 온디바이스 파이프라인}(KOSMOS-2 및 Flan-T5, 총 2.74B) 설계 및 커리큘럼 러닝 기반 학습 안정화}
-          \resumeItem{\textbf{4-bit QLoRA 양자화}와 \textbf{Flash Attention v2}로 GPU HBM-SRAM 간 메모리 대역폭(I/O) 병목을 해소하고 \texttt{torch.compile} 커널 퓨전을 적용해 레이어 간 메모리 이동을 최소화하는 Hardware-aware 최적화 수행}
-          \resumeItem{베이스라인 대비 \textbf{메모리 사용량 약 75\% 절감}과 \textbf{추론 속도 1.2배 향상}을 달성하여 정확도 0.77로 \textbf{전체 23위(상위 9\%) 본선 진출}}
-      \resumeSubHeadingListEnd
+      {Finance Jarvis: 국내외 실계좌 연동 퀀트 및 AI 자동투자 플랫폼}{2026.09 -- 현재}
+      {1인 아키텍처 설계 및 실운영 (AI 코딩 도구 협업, 2.5개월+ 무중단 가동)}{Python, FastAPI, PyTorch, SQLite}
+      \resumeItemList
+          \resumeItem{한국투자증권과 메리츠증권 API를 연동해 국내외 \textbf{4개 계좌}를 2.5개월 이상 무중단 운영하고 있으며(\textbf{실체결 542건}) 약 5만 줄 규모 시스템과 \textbf{자동화 테스트 297개}를 구축해 주문 오류와 장애 전파를 차단}
+          \resumeItem{수급과 추세, 배당을 반영한 국내외 투자 전략을 자체 백테스터로 검증해(국내 6개월 \textbf{+33.46\%}, 손절 \textbf{71.4\%} 감소 / 미국 3년 세후 \textbf{+116.89\%}, 샤프 \textbf{1.63}) 실거래에 동일 적용하고 AI의 투자 제안과 주문 집행을 분리해 한도 초과를 코드로 통제}
+          \resumeItem{뉴스와 공식 거시 경제지표를 교차 분석하는 리서치 에이전트를 구축했고 단순 분류 작업은 로컬 경량 모델로 분산 처리해 전체 추론의 \textbf{83.0\%}를 무료로 소화하며 주간 API 비용을 \textbf{\$0.81--\$1.20}로 절감}
+      \resumeItemListEnd
 
   \resumeSubheading
-      {Finance Jarvis: 비동기 멀티 계좌 자율 트레이딩 및 포트폴리오 에이전트}{2026.09 -- 2026.10}
-      {개인 엔지니어링 프로젝트 (실전·ISA·모의 3개 계좌 상시 운영 중)}{Python, asyncio, FastAPI, Gemini, OpenAPI}
-      \resumeSubHeadingList
-          \resumeItem{코어 트레이딩 엔진, Gemini 포트폴리오 에이전트, 벡터화 백테스터, 매매 복기 대시보드를 통합한 비동기 시스템(FastAPI, asyncio, WebSocket, SQLite) \textbf{약 25,500줄 구축} 및 \textbf{단위·통합 테스트 186개 100\% 통과}}
-          \resumeItem{30분 주기 파이프라인에서 일봉·30분봉 추세 레짐(SMA 20/60), 연속 정규화한 퀀트 지표(RSI, MACD 등), 3계층 ETF 분류 기반 뉴스 감성을 결합해 매매 강도를 산출하는 \textbf{다중 시그널 의사결정 파이프라인} 설계}
-          \resumeItem{Gemini는 종목 발굴과 비중만 제안하고 실행 엔진은 회전율 20\%·종목당 10\%p 한도 위반 시 보정 없이 전체 반려하는 \textbf{결정론적 가드레일(\texttt{AIRebalanceGuard})}과 체결 모호성 발생 시 즉시 멈추는 \textbf{주문 멱등성 FSM(\texttt{UNKNOWN} 안전 정지)}으로 통제하는 이원화 구조 구현}
-          \resumeItem{실전 거래비용(세금 0.18\%, 수수료 0.015\%, 슬리피지 0.05\%)을 반영한 6개월 백테스트에서 손절 쿨다운과 50\% 분할 익절 최적화로 \textbf{손절 71.4\% 감소(35회 $\rightarrow$ 10회)} 및 S\&P 500 대비 \textbf{+27.67\%p 초과 수익(누적 +33.46\%, 샤프 2.03)} 달성}
-      \resumeSubHeadingListEnd
-
-  \resumeSubheading
-      {PFVL: Lean4 연동 자율 수정 에이전트 시스템}{2025.05 -- 2025.06}
-      {고려대학교 수리인공지능연구실 (전공 프로젝트 및 Preprint 논문 주도)}{Python, Lean4}
-      \resumeSubHeadingList
-          \resumeItem{자연어 수학 문제를 형식 증명 언어(Lean4) 코드로 변환할 때 발생하는 구문 오류 누적과 LLM의 논리적 환각을 제어하는 에이전틱 추론 프레임워크 연구}
-          \resumeItem{기성 고수준 프레임워크 없이 외부 \textbf{Lean4 컴파일러 에러 로그(\texttt{stderr})를 피드백으로 재주입}해 최대 3회 스스로 코드를 교정하는 \textbf{자율 상태머신}을 순수 Python으로 직접 구현}
-          \resumeItem{순수수학 벤치마크 ProofNet 제로샷 \textbf{정확도를 4.58\%에서 8.63\%로 약 2배 향상}하고 MiniF2F 대수 분야 62문항(88.6\%)을 해결하며 유효 코드 생성 시 오류 케이스 대비 \textbf{추론 시간이 57\% 단축}됨을 정량 규명}
-      \resumeSubHeadingListEnd
+      {Openresearch: 다중 에이전트 자율 연구 파이프라인}{2026.10 -- 현재}
+      {단독 아키텍처 설계 및 분산 인프라 구축}{Python, Linux, Git, LLM APIs}
+      \resumeItemList
+          \resumeItem{\textbf{PI(인간), Builder(구현), Red-Team Auditor(감사)} 3자 역할 분담 폐루프를 설계하고 매 단계 Git 스냅샷으로 전체 이력을 남기면서 활성 컨텍스트 길이를 압축 유지}
+          \resumeItem{감사 승인 해시 검증 없이는 실험 스크립트 실행을 막는 \textbf{Approval Hash GPU 게이트}(미승인 연산 \textbf{0건}), 2단계 문헌 교차 검증, 3대 GPU 노드 24시간 무중단 분산 루프 구현}
+      \resumeItemListEnd
 
   \resumeSubheading
       {KOLON-BO: 복합 제약 신소재 실험 최적설계 AI}{2025.03 -- 2025.11}
-      {코오롱인더스트리 산학협력 (공동 1저자, 특허 출원 및 전사 도입)}{BoTorch, Docker}
-      \resumeSubHeadingList
-          \resumeItem{신소재 배합 실험에서 총합 등식($\sum x_i = C$), 원료 그룹별 상·하한 부등식, 최소 계량 단위(5\% 스텝)가 동시에 얽힌 고차원 변수 공간을 탐색하여 최소 실험 횟수로 다중 목표 물성을 달성하는 베이지안 최적화 엔진 개발}
-          \resumeItem{연속형 물성을 예측하는 Gaussian Process(GP)와 분리하여 현업의 Pass/Fail 이진 규격 판정을 확률적으로 예측하는 \textbf{CatBoost·RandomForest 기반 AutoML 분류 모듈을 단독 설계 및 구현}하고 다목적 획득함수(\texttt{qEHVI})에 통합}
-          \resumeItem{복합 심플렉스 제약 하에서 기존 기각 샘플링의 탐색 병목을 해결하기 위해 \textbf{디리클레 재스케일링(DRS) 균일 샘플링}을 도입하고 후보가 단일 점에 쏠리는 현상을 막는 양방향 구간 목적함수를 설계}
-          \resumeItem{총 3,570회 다중 시나리오 벤치마크에서 외부 베이스라인 대비 \textbf{유효 분산 배합 확보율을 1.3--2.2배 향상}시켰고 Docker 기반 모듈형 배포 파이프라인을 구축해 \textbf{코오롱인더스트리 전사 현업 도입 완료} 및 \textbf{특허 1건 출원 완료}(10-2025-0195253)}
-      \resumeSubHeadingListEnd
+      {코오롱인더스트리 산학협력 (3인 공동연구, 특허 출원 및 전사 도입)}{BoTorch, RandomForest, Docker}
+      \resumeItemList
+          \resumeItem{총합 등식($\sum x_i = C$), 그룹별 상하한, 5\% 계량 단위가 얽힌 배합 공간에서 연속형 물성(GP)과 분리해 이진 Pass/Fail 규격을 예측하는 \textbf{CatBoost와 RandomForest 앙상블 분류 모듈}을 단독 개발하고 \texttt{qEHVI} 획득함수에 통합}
+          \resumeItem{기각 샘플링 병목을 \textbf{디리클레 재스케일링(DRS)} 균일 샘플링과 양방향 구간 목적함수로 대체해 3,570회 벤치마크에서 유효 분산 배합 확보율을 \textbf{1.3--2.2배} 높이고 Docker 패키징으로 \textbf{코오롱인더스트리 전사 도입 및 특허 출원}(10-2025-0195253)}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {2025 SCPC AI 챌린지: 온디바이스 VLM 경량화 및 추론 가속}{2025.06 -- 2025.08}
+      {삼성전자, 삼성리서치 (본선 진출, 상위 9\% / 23위)}{PyTorch, Hugging Face, QLoRA}
+      \resumeItemList
+          \resumeItem{3B 미만 단일 GPU 제약에서 이미지 캡셔닝(KOSMOS-2)과 다지선다 추론(Flan-T5)을 분리한 \textbf{2.74B 온디바이스 파이프라인}을 구성하고 커리큘럼 러닝으로 학습 안정화}
+          \resumeItem{\textbf{4-bit QLoRA}, \textbf{Flash Attention v2}, 커널 퓨전을 결합해 베이스라인 대비 \textbf{메모리 약 75\% 절감}과 \textbf{추론 속도 1.2배 향상}을 이루며 정확도 \textbf{0.77}로 \textbf{전체 23위(상위 9\%)} 기록}
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {PFVL: Lean4 연동 자가 수정 에이전트 시스템}{2025.05 -- 2025.06}
+      {고려대학교 수리인공지능연구실 (단독 구현 및 Preprint 주도)}{Python, Lean4 (v4.20.0)}
+      \resumeItemList
+          \resumeItem{기성 프레임워크 없이 외부 \textbf{Lean4 컴파일러 에러 로그(\texttt{stderr})}를 재주입해 최대 3회 스스로 코드를 고치는 상태머신을 순수 Python으로 구현}
+          \resumeItem{5종 LLM 실증 비교에서 ProofNet 제로샷 정확도를 \textbf{4.58\%에서 8.63\%로 약 2배} 높이고 MiniF2F 대수 62문항(88.6\%)을 해결했으며 유효 코드 추론 시간이 오류 대비 \textbf{57\% 단축}됨을 확인}
+      \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
-%---------- PUBLICATIONS ----------
-\section{논문 실적 (Publications)}
+%---------- PUBLICATIONS & PREPRINTS ----------
+\section{논문 및 프리프린트 (Publications \& Preprints)}
 \resumeSubHeadingList
+  \resumePublicationItem
+      {POKE: Probe Offline, Keep Efficiently for Vision-Language-Action Models}{2026.11}
+      {Jaehyuk Lee, Yeajin Lee, \textbf{Suhyun Bae}, Donghun Lee}{\href{https://arxiv.org/abs/2611.21033}{\textit{arXiv:2611.21033}} (\textbf{Preprint / 3저자})}
+
   \resumePublicationItem
       {Prime Fourier Embeddings: A Principled Basis for Modular Arithmetic}{2026.06}
       {\textbf{Suhyun Bae*}, Hyunsang Hwang*, Donghun Lee}{\textit{ICML 2026 Workshop AI4MATH} (\textbf{Accepted / 공동 1저자})}
@@ -246,7 +252,7 @@
 
   \resumePublicationItem
       {OPC: One-Point-Contraction Unlearning Toward Deep Feature Forgetting}{2025.07}
-      {Jaeheun Jung, Bosung Jung, \textbf{Suhyun Bae}, Donghun Lee}{\textit{ICCV 2025 Workshop U\&ME} (\textbf{Accepted})}
+      {Jaeheun Jung, Bosung Jung, \textbf{Suhyun Bae}, Donghun Lee}{\textit{ICCV 2025 Workshop U\&ME} (\textbf{Accepted / 3저자})}
 
   \resumePublicationItem
       {Exploring Hallucination Types in Question-Answering Generation and Limitation of Text Metrics}{2024.06}
@@ -291,16 +297,16 @@
   \resumeSubheading
       {2025 SCPC: AI Challenge 본선 진출 (상위 9\%, 23위)}{2025.08}
       {삼성전자, 삼성리서치}{온디바이스 VLM 개발}
-      \resumeSubHeadingList
-          \resumeItem{일상 이미지 이해 및 배경지식 기반 \textbf{3B 미만 온디바이스 VLM 추론 가속 최적화 모델} 개발}
-      \resumeSubHeadingListEnd
+      \resumeItemList
+          \resumeItem{일상 이미지 이해 및 배경지식 추론용 \textbf{3B 미만 온디바이스 VLM} 경량화 (정확도 0.77)}
+      \resumeItemListEnd
 
   \resumeSubheading
       {2023 AI Grand Challenge 최종 7위 단체 수상}{2023.11}
       {과학기술정보통신부, KETI}{정책 결정 지원 질의응답 AI}
-      \resumeSubHeadingList
-          \resumeItem{다중 정답 QA 파인튜닝용 \textbf{데이터셋 3,000건 자동 생성 파이프라인 구축} 및 Continual Learning 적용}
-      \resumeSubHeadingListEnd
+      \resumeItemList
+          \resumeItem{다중 정답 QA 파인튜닝용 \textbf{데이터셋 3,000건 이상 자동 생성 파이프라인} 구축 및 Continual Learning 적용}
+      \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 %---------- EXPERIENCE ----------
@@ -308,21 +314,20 @@
 \resumeSubHeadingList
 
   \resumeSubheading
-      {고려대학교 산학협력단 지속가능자원-환경연구센터}{2026.04 -- 현재}
+      {고려대학교 산학협력단 기초과학연구원 지속가능자원-환경연구센터}{2026.04 -- 현재}
       {연구원 (계약직, 수리인공지능연구실 상근)}{서울 성북구}
-      \resumeSubHeadingList
-          \resumeItem{대수정수론 및 조화해석학 기법을 융합하여 기성 오픈소스 LLM(Llama, nanoGPT 등)에 결합 가능한 \textbf{결정론적 수치 임베딩 및 블록 대각 연산 모듈 연구 주도}}
-          \resumeItem{토크나이저, 임베딩 레이어, 출력 디코드 헤드(CRT 역산) 아키텍처 개조 및 \textbf{Muon 옵티마이저·Custom Loss 기반의 LLM 사전학습(Pretraining) 실험} 수행}
-      \resumeSubHeadingListEnd
+      \resumeItemList
+          \resumeItem{Adele 수치 임베딩을 신경망 아키텍처에 직접 결합하는 수리적 AI 구조 연구 진행}
+          \resumeItem{화학 조성 데이터 대상 BO와 LLM을 결합한 자율 실험 에이전트 개발 및 멀티 GPU 클러스터(A100 3대, A6000 5대)와 Openresearch 자동화 루프 운영}
+      \resumeItemListEnd
 
   \resumeSubheading
       {SK매직 (현 SK인텔릭스)}{2024.07 -- 2025.02}
       {Data Scientist, 매니저 (인턴)}{서울 종로구}
-      \resumeSubHeadingList
-          \resumeItem{자율주행 공기청정기 TF 초기 멤버로서 \textbf{보조 공기질 센서의 최적 위치 배치 알고리즘 개발 주도}}
-          \resumeItem{미국 EPA 기준 응용 실내 공기질 위해도 지수 설계 및 제한된 센서 데이터 기반 \textbf{IDW 공간 보간 모델 구축}}
-          \resumeItem{재사용 가능한 \textbf{Python 라이브러리로 패키징}하여 프로덕션 앱 개발팀에 성공적으로 기술 인계}
-      \resumeSubHeadingListEnd
+      \resumeItemList
+          \resumeItem{자율주행 공기청정기 TF 초기 멤버로서 보조 공기질 센서 최적 배치 알고리즘 개발 및 외부 파트너(Garmin Korea 등) 기술 미팅 진행}
+          \resumeItem{연세대 및 서경대 연구소와 협력해 미국 EPA 응용 실내 공기질 위해도 지수를 정의하고 IDW 공간 보간 모델을 Python 라이브러리로 패키징해 앱 개발팀에 인계}
+      \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
@@ -332,23 +337,23 @@
   \resumeSubheading
       {고려대학교 일반대학원 수학과}{2025.09 -- 2025.12}
       {연구조교 (Graduate Research Assistant)}{서울 성북구}
-      \resumeSubHeadingList
+      \resumeItemList
           \resumeItem{대수적 구조 기반 수치 임베딩 연구 실험 보조 및 연구실 세미나 운영}
-      \resumeSubHeadingListEnd
+      \resumeItemListEnd
 
   \resumeSubheading
       {고려대학교 SW중심대학사업단}{2025.03 -- 2025.06}
       {대표조교 (Head Teaching Assistant) $|$ "SW프로그래밍의 기초" (전교 필수교양)}{서울 성북구}
-      \resumeSubHeadingList
-          \resumeItem{커리큘럼 및 과제 채점 기준표(Rubric) 수립, 질의응답 오피스아워 운영 및 조교진 총괄}
-      \resumeSubHeadingListEnd
+      \resumeItemList
+          \resumeItem{커리큘럼 및 과제 채점 기준표 수립, 질의응답 오피스아워 운영 및 조교진 총괄}
+      \resumeItemListEnd
 
   \resumeSubheading
       {고려대학교 SW중심대학사업단}{2024.03 -- 2024.06}
       {조교 (Teaching Assistant) $|$ "SW프로그래밍의 기초" (전교 필수교양)}{서울 성북구}
-      \resumeSubHeadingList
+      \resumeItemList
           \resumeItem{Python 코드 결과물 채점 및 수강생 질의응답 오피스아워 운영}
-      \resumeSubHeadingListEnd
+      \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 %---------- LANGUAGES ----------
@@ -358,9 +363,11 @@
   \resumeItem{\textbf{영어 (English)}: Proficient $|$ OPIc IH (취득일: 2025.10.15)}
 \resumeSubHeadingListEnd
 
-%---------- ACTIVITIES ----------
-\section{기타 교육 및 활동 (Activities)}
+%---------- CERTIFICATIONS & ACTIVITIES ----------
+\section{자격, 교육 및 기타 활동 (Certifications \& Activities)}
 \resumeSubHeadingList
+  \resumeItem{\textbf{PyTorch for Deep Learning Professional Certificate} (2026.12) $|$ CV/NLP 모델링 및 배포 3개 코스 수료 (\href{https://coursera.org/verify/professional-cert/D2ME2RNBDFCU}{Verify Link})}
+  \resumeItem{\textbf{Google AI Professional Certificate} (2026.12) $|$ AI 리서치, 데이터 분석, 앱 개발/배포 8개 코스 수료 (\href{https://coursera.org/verify/professional-cert/TGGDPUQBN1BU}{Verify Link})}
   \resumeItem{\textbf{LG Aimers 8기 수료} (2026.01 -- 2026.02) $|$ LLM Compression(Pruning, Quantization) 과정 이수 및 EXAONE4-1.2B 모델 경량화 해커톤 참가}
 \resumeSubHeadingListEnd
 
